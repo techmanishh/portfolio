@@ -2,10 +2,10 @@
   "site": {
     "brandName": "Manish.",
     "logoLetter": "M",
-    "tagline": "Manish Gupta - Software Engineer",
+    "tagline": "Manish Gupta | AI-Accelerated Full-Stack Engineer",
     "heroName": "Manish Gupta",
     "heroRoles": [
-      "I help <span class=\"relative inline-block text-yellow z-10\">businesses</span> grow through modern web, mobile, and digital solutions"
+      "I help businesses grow through modern web, mobile, and digital solutions"
     ],
     "heroBio": "From idea to launch, I create fast, scalable, and user-friendly digital solutions that help businesses improve their online presence and grow efficiently.<br /><span class=\"block h-3\"></span>With 4+ years of experience, I’ve helped businesses grow through modern, scalable, and high-performing digital solutions.",
     "hireEmail": "mailto:manishgupta0746@gmail.com",
@@ -31,9 +31,9 @@
     "about": {
       "lead": "About",
       "nameHighlight": "Manish Gupta",
-      "body_paragraph1": "I build software that solves real problems. As a Software Engineer at Vistaar Digital, I lead end-to-end delivery for agency and startup clients owning everything from database design to cloud deployment and client communication.",
-      "body_paragraph2": "What sets me apart is the range. Web, mobile, server infrastructure, and AI I handle every layer without handing off. Outside my full-time role, I have delivered 10+ freelance projects through referrals alone, helping small businesses move from paper-based operations to fully digital systems.",
-      "body_closing": "If you need an engineer who takes full ownership let's talk.",
+      "body_paragraph1": "I build software that solves real problems. As a Software Engineer at Vistaar Digital, I lead end-to-end delivery for agency and startup clients, owning everything from database design to cloud deployment and client communication.",
+      "body_paragraph2": "What sets me apart is range. Web, mobile, server infrastructure, and AI: I handle every layer without handing off. Outside my full-time role, I have delivered 10+ freelance projects through referrals alone, helping small businesses move from paper-based operations to fully digital systems.",
+      "body_closing": "If you need an engineer who takes full ownership, let's talk.",
       "stats": [
         {
           "value": "4+",
@@ -41,7 +41,7 @@
         },
         {
           "value": "25+",
-          "label": "Projects delivered"
+          "label": "Projects shipped"
         },
         {
           "value": "10+",
@@ -49,7 +49,7 @@
         },
         {
           "value": "100%",
-          "label": "Referral based"
+          "label": "Clients via referral"
         }
       ],
       "highlights": [
@@ -81,7 +81,7 @@
       "values": [
         {
           "title": "Full ownership",
-          "description": "I own the entire lifecycle architecture, development, deployment, and delivery."
+          "description": "I own the entire lifecycle: architecture, development, deployment, and delivery."
         },
         {
           "title": "Outcome focused",
@@ -89,7 +89,7 @@
         },
         {
           "title": "Referral built",
-          "description": "Every freelance client came through a recommendation no platforms, no pitching."
+          "description": "Every freelance client came through a recommendation, with no platforms and no pitching."
         }
       ],
       "currently": {
@@ -99,8 +99,8 @@
         "open_to": "Freelance · Remote · Contract"
       }
     },
-    "heroPortrait": "/profile.png",
-    "aboutPortrait": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&h=900&q=85",
+    "heroPortrait": "/images/theme/profile-cutout.png",
+    "aboutPortrait": "/images/theme/pillar-amber-glass.jpg",
     "social": {
       "linkedin": "https://www.linkedin.com/in/techmanish",
       "github": "https://github.com/techmanishh"
@@ -128,17 +128,17 @@
     {
       "period": "2019 – 2022",
       "title": "Thakur College of Science and Commerce",
-      "subtitle": "Bachelor of Computer Science CGPA 8.75 · Mumbai, India"
+      "subtitle": "Bachelor of Computer Science · CGPA 8.75 · Mumbai, India"
     },
     {
       "period": "2017 – 2019",
       "title": "B.K.S High School and College of Science",
-      "subtitle": "Higher Secondary Certificate 73.38% · Mumbai, India"
+      "subtitle": "Higher Secondary Certificate · 73.38% · Mumbai, India"
     },
     {
       "period": "2017",
       "title": "Rosary High School",
-      "subtitle": "Secondary School Certificate 75.40% · Mumbai, India"
+      "subtitle": "Secondary School Certificate · 75.40% · Mumbai, India"
     }
   ],
   "certifications": [
@@ -151,12 +151,12 @@
   "workItems": [
     {
       "period": "April 2024 – Present",
-      "title": "Software Engineer Vistaar Digital",
+      "title": "Software Engineer, Vistaar Digital",
       "subtitle": "Borivali, Mumbai · Architecting Laravel CMS platforms and RESTful APIs, optimising database schemas at scale, owning client account relationships, and leading frontend hiring and developer mentorship."
     },
     {
       "period": "June 2022 – March 2024",
-      "title": "Associate Software Engineer Vistaar Digital",
+      "title": "Associate Software Engineer, Vistaar Digital",
       "subtitle": "Borivali, Mumbai · Built custom WordPress themes and plugins (including Bedrock setups), delivered WooCommerce and Laravel projects in Agile sprints, and implemented SEO strategies across client websites."
     }
   ],
@@ -371,7 +371,7 @@
   ],
   "contactForm": {
     "successTitle": "Message sent",
-    "successBody": "Thanks for reaching out I'll get back to you within a couple of business days.",
+    "successBody": "Thanks for reaching out. I'll get back to you within a couple of business days.",
     "errorTitle": "Could not send",
     "errorBody": "Something went wrong with the form. Please email manishgupta0746@gmail.com directly and I'll respond promptly.",
     "sendingLabel": "Sending…",

@@ -1,15 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
-import { getProjectById } from '@/data/portfolio';
-import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { PillButtonLink } from '@/components/ui/PillButton';
-import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
+import { getProjectById, getNextProject } from '@/data/portfolio';
 
 export default function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
   const item = id ? getProjectById(id) : undefined;
-
+  const nextProject = id ? getNextProject(id) : undefined;
   const [activeImage, setActiveImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -18,328 +15,273 @@ export default function ProjectDetailPage() {
 
   if (!item) {
     return (
-      <section className="pt-32 pb-24 px-6 text-center">
-        <h1 className="font-headline text-2xl text-green mb-4">Project not found</h1>
-        <Link to="/projects" className="text-yellow font-bold hover:underline">
-          Back to projects
+      <section className="min-h-[70vh] flex flex-col items-center justify-center px-6 bg-obsidian text-center">
+        <h1 className="font-headline text-3xl text-ink mb-4">Project not found</h1>
+        <Link to="/projects" className="text-sm text-ember hover:underline">
+          ← Back to work archive
         </Link>
       </section>
     );
   }
 
   const metaDesc = (item.summary ?? item.content).slice(0, 155);
-  
-  const currentMainImage = activeImage || item.image;
+  const currentImage = activeImage || item.image;
   const allImages = Array.from(new Set([item.image, ...(item.gallery ?? [])]));
-  const galleryThumbs = allImages.filter((src) => src !== currentMainImage);
+  const [shortTitle, subtitle] = item.title.split('—').map((s) => s.trim());
 
   return (
     <>
       <Helmet>
-        <title>{item.title} | Manish Portfolio</title>
+        <title>{item.title} | Manish Gupta</title>
         <meta name="description" content={metaDesc} />
+        <link rel="canonical" href={`https://techmanish.com/project/${item.id}`} />
       </Helmet>
-      
-      {/* Hero Section */}
-      <article className="pt-28 md:pt-36 pb-8 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <ScrollReveal>
-            {/* Dynamic Breadcrumbs */}
-            <div className="flex items-center gap-2 font-body text-[12px] md:text-[13px] text-green/60 mb-4">
-              <Link to="/" className="hover:underline">
-                Home
-              </Link>
-              <span className="text-green/30">/</span>
-              <Link to="/projects" className="hover:underline">
-                Projects
-              </Link>
-              <span className="text-green/30">/</span>
-              <span className="text-green/60 pointer-events-none">{item.title}</span>
-            </div>
 
-            <h1 className="font-headline font-bold text-4xl md:text-5xl lg:text-6xl text-green leading-[1.1] tracking-tight mb-8">
-              {item.title}
+      {/* Editorial header */}
+      <article className="bg-void pt-32 md:pt-40 pb-16 md:pb-24">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+          <Link
+            to="/projects"
+            className="inline-block font-body text-sm text-ash hover:text-ink transition-colors mb-10"
+          >
+            ← Work Archive
+          </Link>
+
+          <div className="max-w-4xl mb-12">
+            <h1 className="font-headline font-semibold text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[0.98] tracking-[-0.04em] text-ink">
+              {shortTitle}
             </h1>
-            
-            {/* Summary and Live URL */}
-            <div className="flex flex-col md:flex-row gap-6 justify-between items-start md:items-center mb-8">
-              {item.summary && (
-                <p className="font-body text-xl text-green/80 leading-relaxed max-w-4xl">
-                  {item.summary}
-                </p>
-              )}
-              {item.is_public && item.live_url && (
-                <a
-                  href={item.live_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="shrink-0 bg-green text-white font-headline font-bold px-6 py-3 rounded-full hover:bg-yellow hover:text-green transition-colors flex items-center gap-2"
-                >
-                  Visit Live Site <span className="material-symbols-outlined text-[20px]">open_in_new</span>
-                </a>
-              )}
-            </div>
+            {subtitle && (
+              <p className="font-serif italic text-2xl sm:text-3xl text-stone mt-3">
+                {subtitle}
+              </p>
+            )}
+          </div>
 
-            <div className="flex flex-wrap gap-2 mb-12">
-              {item.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="bg-yellow/20 text-green font-headline font-bold text-[13px] px-4 py-1.5 rounded-full"
-                >
-                  {tag}
-                </span>
-              ))}
+          {/* Minimal horizontal metadata ledger */}
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-7 border-y border-white/[0.08] mb-14 text-sm font-body">
+            <div>
+              <dt className="text-xs text-ash mb-1.5">Domain</dt>
+              <dd className="text-ink">{item.tags.slice(0, 2).join(', ')}</dd>
             </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
-              {/* Main Image */}
-              <div className="lg:col-span-9 h-[300px] md:h-[500px] rounded-lg overflow-hidden shadow-sm relative group">
-                <img
-                  src={currentMainImage}
-                  alt={item.title}
-                  width={1200}
-                  height={750}
-                  loading="eager"
-                  decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                />
-                {item.stack && item.stack.length > 0 && (
-                  <div className="absolute bottom-6 right-6 flex flex-wrap gap-2 justify-end max-w-[80%]">
-                    {item.stack.map(s => (
-                      <span key={s} className="bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg text-white font-headline text-[11px] border border-white/10 shadow-lg">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
+            <div>
+              <dt className="text-xs text-ash mb-1.5">Primary Stack</dt>
+              <dd className="font-mono text-xs text-stone leading-relaxed">
+                {(item.stack ?? []).join(', ')}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-ash mb-1.5">Scope</dt>
+              <dd className="text-stone">{item.tags.slice(2, 4).join(', ') || 'End-to-end delivery'}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-ash mb-1.5">Access</dt>
+              <dd>
+                {item.is_public && item.live_url ? (
+                  <a
+                    href={item.live_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ember hover:text-ink transition-colors"
+                  >
+                    Visit live site ↗
+                  </a>
+                ) : (
+                  <span className="text-stone">Private production platform</span>
                 )}
-              </div>
+              </dd>
+            </div>
+          </dl>
 
-              {/* Gallery Thumbnails */}
-              {galleryThumbs.length > 0 && (
-                <div className="lg:col-span-3 flex lg:flex-col gap-4 h-[100px] sm:h-[150px] lg:h-[500px]">
-                  {galleryThumbs.map((src) => (
+          {/* Hero visual plate + subtle thumbnail switcher */}
+          <div className="space-y-4">
+            <div className="aspect-[16/9] bg-surface overflow-hidden">
+              <img
+                src={currentImage}
+                alt={item.title}
+                width={1400}
+                height={788}
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {allImages.length > 1 && (
+              <div className="flex items-center gap-3 overflow-x-auto pb-2">
+                {allImages.map((src, i) => {
+                  const active = src === currentImage;
+                  return (
                     <button
                       key={src}
+                      type="button"
                       onClick={() => setActiveImage(src)}
-                      className="relative flex-1 rounded-lg overflow-hidden bg-grey shadow-sm hover:shadow-md transition-all group border border-black/5 p-0 cursor-pointer w-full"
+                      aria-label={`View image ${i + 1}`}
+                      aria-pressed={active}
+                      className={`shrink-0 w-28 sm:w-36 aspect-[16/10] overflow-hidden border transition-opacity cursor-pointer ${
+                        active
+                          ? 'border-ember opacity-100'
+                          : 'border-white/10 opacity-50 hover:opacity-90'
+                      }`}
                     >
                       <img
                         src={src}
-                        alt={`${item.title} gallery thumbnail`}
+                        alt={`${shortTitle} screen ${i + 1}`}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        className="w-full h-full object-cover"
                       />
                     </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Disclaimer note */}
-            <div className="flex items-center gap-2 mt-5 mb-10 px-2 text-green/60 font-body text-xs md:text-sm">
-              <span className="material-symbols-outlined text-[16px] text-yellow shrink-0" aria-hidden>info</span>
-              <span className="italic">Note: The images displayed above are placeholder mockups for demonstration purposes and do not contain real client data or actual production screenshots.</span>
-            </div>
-          </ScrollReveal>
-        </div>
-      </article>
-
-      {/* Overview & The Challenge/Solution */}
-      <section className="py-20 md:py-24 bg-grey">
-        <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-            
-            {/* Left: Overview */}
-            <div className="lg:col-span-7">
-              <ScrollReveal>
-                <SectionEyebrow label="Overview" />
-                <h2 className="font-headline font-bold text-3xl md:text-[3rem] text-green mb-8 leading-[1.15]">
-                  <span className="text-yellow italic font-normal">Project</span> Overview
-                </h2>
-                <div className="font-body text-[17px] text-green/80 leading-[1.8] space-y-6">
-                  {item.content.split(/\n\n+/).map((para, idx) => (
-                    <p key={idx}>{para}</p>
-                  ))}
-                </div>
-              </ScrollReveal>
-            </div>
-
-            {/* Right: Challenge & Solution */}
-            {(item.problem || item.solution) && (
-              <div className="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-32">
-                {item.problem && (
-                  <ScrollReveal delay={0.1}>
-                    <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-black/[0.03] hover:shadow-lg hover:-translate-y-1 transition-all group">
-                      <h3 className="font-headline font-bold text-xl text-green mb-4 flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-yellow/10 flex items-center justify-center shrink-0 group-hover:bg-yellow transition-colors duration-300">
-                          <span className="material-symbols-outlined text-yellow text-[20px] group-hover:text-white transition-colors duration-300">error</span>
-                        </div>
-                        The Challenge
-                      </h3>
-                      <p className="font-body text-[15px] text-green/80 leading-relaxed">
-                        {item.problem}
-                      </p>
-                    </div>
-                  </ScrollReveal>
-                )}
-                {item.solution && (
-                  <ScrollReveal delay={0.2}>
-                    <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-black/[0.03] hover:shadow-lg hover:-translate-y-1 transition-all group">
-                      <h3 className="font-headline font-bold text-xl text-green mb-4 flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-yellow/10 flex items-center justify-center shrink-0 group-hover:bg-yellow transition-colors duration-300">
-                          <span className="material-symbols-outlined text-yellow text-[20px] group-hover:text-white transition-colors duration-300">lightbulb</span>
-                        </div>
-                        The Solution
-                      </h3>
-                      <p className="font-body text-[15px] text-green/80 leading-relaxed">
-                        {item.solution}
-                      </p>
-                    </div>
-                  </ScrollReveal>
-                )}
+                  );
+                })}
               </div>
             )}
 
+            <p className="text-xs font-body text-ash">
+              Note: Visual mockups are representative and do not expose confidential client data.
+            </p>
           </div>
         </div>
-      </section>
+      </article>
 
-      {/* Key Features & Project Highlights (Dark Section) */}
-      {(item.features?.length || item.highlights?.length) ? (
-        <section className="py-20 md:py-24 bg-green text-white">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-              {item.features && item.features.length > 0 && (
-                <ScrollReveal>
-                  <h2 className="font-headline font-bold text-2xl text-yellow mb-8 flex items-center gap-3">
-                    <span className="w-1.5 h-6 bg-yellow rounded-full" />
-                    Key Features
+      {/* Narrative body — readable single column + stark Problem/Solution spread */}
+      <section className="bg-obsidian py-20 md:py-28 border-t border-white/[0.08]">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="max-w-[68ch] space-y-6 font-body text-[17px] text-stone leading-[1.8] mb-20">
+            {item.summary && (
+              <p className="font-headline text-2xl sm:text-[1.7rem] leading-[1.4] tracking-[-0.02em] text-ink font-normal mb-8">
+                {item.summary}
+              </p>
+            )}
+            {item.content.split(/\n\n+/).map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
+
+          {(item.problem || item.solution) && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 py-14 border-y border-white/[0.08]">
+              {item.problem && (
+                <div>
+                  <h2 className="font-headline text-xl font-medium text-ink mb-4">
+                    The Problem
                   </h2>
-                  <div className="space-y-4">
+                  <p className="font-body text-[15px] text-stone leading-[1.75] max-w-[56ch]">
+                    {item.problem}
+                  </p>
+                </div>
+              )}
+              {item.solution && (
+                <div>
+                  <h2 className="font-headline text-xl font-medium text-ember mb-4">
+                    The Approach
+                  </h2>
+                  <p className="font-body text-[15px] text-ink/90 leading-[1.75] max-w-[56ch]">
+                    {item.solution}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Features & Technical Highlights */}
+          {(item.features?.length || item.highlights?.length) ? (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 py-20 border-b border-white/[0.08]">
+              {item.features && item.features.length > 0 && (
+                <div className="lg:col-span-6">
+                  <h2 className="font-headline text-2xl font-semibold tracking-[-0.02em] text-ink mb-7">
+                    Capabilities Delivered
+                  </h2>
+                  <ul className="space-y-4 font-body text-[15px] text-stone leading-relaxed">
                     {item.features.map((f, i) => (
-                      <div key={i} className="bg-white/5 p-5 rounded-2xl border border-white/10 flex items-start gap-4 hover:bg-white/10 transition-colors">
-                        <div className="w-6 h-6 rounded-full bg-yellow/20 flex items-center justify-center shrink-0 mt-0.5">
-                          <span className="material-symbols-outlined text-yellow text-[14px]">check</span>
-                        </div>
-                        <p className="font-body text-white/90 text-[15px] leading-relaxed">
-                          {f}
-                        </p>
-                      </div>
+                      <li key={i} className="flex gap-4 border-b border-white/[0.06] pb-4 last:border-0">
+                        <span className="font-mono text-xs text-ember pt-1 tabular-nums shrink-0">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span>{f}</span>
+                      </li>
                     ))}
-                  </div>
-                </ScrollReveal>
+                  </ul>
+                </div>
               )}
 
               {item.highlights && item.highlights.length > 0 && (
-                <ScrollReveal delay={0.1}>
-                  <h2 className="font-headline font-bold text-2xl text-yellow mb-8 flex items-center gap-3">
-                    <span className="w-1.5 h-6 bg-yellow rounded-full" />
-                    Project Highlights
+                <div className="lg:col-span-6">
+                  <h2 className="font-headline text-2xl font-semibold tracking-[-0.02em] text-ink mb-7">
+                    Engineering Highlights
                   </h2>
-                  <ul className="flex flex-col">
+                  <ul className="space-y-4 font-body text-[15px] text-ink/90 leading-relaxed">
                     {item.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-6 py-5 border-t border-white/10 first:border-0">
-                        <span className="font-headline font-black text-3xl text-yellow/50">
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
-                        <p className="font-body text-white/90 text-[16px] leading-relaxed pt-1">
-                          {h}
-                        </p>
+                      <li key={i} className="flex gap-3 border-b border-white/[0.06] pb-4 last:border-0">
+                        <span className="text-ember shrink-0">—</span>
+                        <span>{h}</span>
                       </li>
                     ))}
                   </ul>
-                </ScrollReveal>
+                </div>
               )}
             </div>
-          </div>
-        </section>
-      ) : null}
+          ) : null}
 
-      {/* Learnings, Challenges, Impact (White Background) */}
-      {(item.challenges || item.learnings || item.impact) && (
-        <section className="py-20 md:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <ScrollReveal>
-              <div className="text-center mb-16">
-                <SectionEyebrow label="Outcomes" className="justify-center" />
-                <h2 className="font-headline font-bold text-4xl md:text-[3rem] text-green leading-[1.15]">
-                  Project <span className="text-yellow italic font-normal">Results</span> & Outcomes
-                </h2>
-              </div>
-            </ScrollReveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16">
-              
-              {/* Challenges */}
+          {/* Impact & Learnings */}
+          {(item.impact?.length || item.learnings?.length || item.challenges?.length) && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pt-16">
               {item.challenges && item.challenges.length > 0 && (
-                <ScrollReveal delay={0.1}>
-                  <h3 className="font-headline font-bold text-xl text-green mb-6 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-yellow">trending_flat</span>
-                    Challenges Overcome
-                  </h3>
-                  <ul className="space-y-4">
+                <div>
+                  <h2 className="font-headline text-lg font-medium text-ink mb-5">
+                    Challenges
+                  </h2>
+                  <ul className="space-y-3.5 font-body text-sm text-stone leading-relaxed">
                     {item.challenges.map((c, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-yellow mt-2.5 shrink-0" />
-                        <p className="font-body text-[16px] text-green/80 leading-relaxed">{c}</p>
-                      </li>
+                      <li key={i}>{c}</li>
                     ))}
                   </ul>
-                </ScrollReveal>
+                </div>
               )}
-
-              {/* Learnings */}
-              {item.learnings && item.learnings.length > 0 && (
-                <ScrollReveal delay={0.2}>
-                  <h3 className="font-headline font-bold text-xl text-green mb-6 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-yellow">star</span>
-                    Key Learnings
-                  </h3>
-                  <ul className="space-y-4">
-                    {item.learnings.map((l, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-yellow mt-2.5 shrink-0" />
-                        <p className="font-body text-[16px] text-green/80 leading-relaxed">{l}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </ScrollReveal>
-              )}
-
-              {/* Impact */}
               {item.impact && item.impact.length > 0 && (
-                <ScrollReveal delay={0.3}>
-                  <h3 className="font-headline font-bold text-xl text-green mb-6 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-yellow">trending_up</span>
-                    Business Impact
-                  </h3>
-                  <ul className="space-y-4">
+                <div>
+                  <h2 className="font-headline text-lg font-medium text-ember mb-5">
+                    Verified Outcomes
+                  </h2>
+                  <ul className="space-y-3.5 font-body text-sm text-ink/90 leading-relaxed">
                     {item.impact.map((imp, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-yellow mt-2.5 shrink-0" />
-                        <p className="font-body text-[16px] text-green/80 leading-relaxed">{imp}</p>
-                      </li>
+                      <li key={i}>{imp}</li>
                     ))}
                   </ul>
-                </ScrollReveal>
+                </div>
+              )}
+              {item.learnings && item.learnings.length > 0 && (
+                <div>
+                  <h2 className="font-headline text-lg font-medium text-ink mb-5">
+                    Takeaways
+                  </h2>
+                  <ul className="space-y-3.5 font-body text-sm text-stone leading-relaxed">
+                    {item.learnings.map((l, i) => (
+                      <li key={i}>{l}</li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </div>
+          )}
+        </div>
+      </section>
+
+      {/* Next project transition */}
+      {nextProject && (
+        <section className="bg-void py-20 md:py-24 border-t border-white/[0.08]">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+            <p className="font-body text-xs text-ash mb-3">Next Case Study</p>
+            <Link
+              to={`/project/${nextProject.id}`}
+              className="group inline-flex items-baseline gap-4 font-headline font-semibold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ink hover:text-ember transition-colors"
+            >
+              <span>{nextProject.title.split('—')[0].trim()}</span>
+              <span aria-hidden="true" className="text-ember group-hover:translate-x-1 transition-transform">
+                →
+              </span>
+            </Link>
           </div>
         </section>
       )}
-
-      {/* Call to Action */}
-      <section className="bg-green py-20 md:py-24">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 flex flex-col md:flex-row items-center justify-between gap-10">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-headline font-bold text-white leading-[1.2] w-full max-w-3xl text-center md:text-left">
-            Want to see <span className="text-yellow">Similar</span> <br className="hidden md:block" />
-            <span className="text-yellow italic font-normal">Results</span> for your business?
-          </h2>
-          <div className="shrink-0">
-            <PillButtonLink to={{ pathname: '/', hash: 'contact' }} label="Contact Me" />
-          </div>
-        </div>
-      </section>
     </>
   );
 }

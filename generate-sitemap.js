@@ -23,6 +23,8 @@ const staticPages = [
   '/projects',
   '/services',
   '/blogs',
+  '/about',
+  '/contact',
   '/terms',
   '/privacy'
 ];

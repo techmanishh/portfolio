@@ -1,11 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: dark;
+    --bg-void: #040404;
+    --bg-obsidian: #080808;
+    --bg-charcoal: #101010;
+    --bg-surface: #161616;
+    --bg-surface-hover: #1e1e1e;
+    --bg-bone: #f2f0ec;
+    --text-ink: #f4f2ed;
+    --text-stone: #a8a49c;
+    --text-ash: #8f8b84;
+    --accent-ember: #ff5722;
+    --accent-flame: #d92b12;
+    --accent-amber: #f59e0b;
+    --border-hairline: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --ember-gradient: linear-gradient(135deg, #ff7e21 0%, #f74b16 50%, #c8220d 100%);
+  }
+
   html {
     scroll-behavior: smooth;
+    background-color: var(--bg-void);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -15,51 +34,216 @@
   }
 
   body {
-    @apply bg-white text-green font-body antialiased overflow-x-hidden;
+    @apply bg-void text-ink font-body antialiased overflow-x-hidden selection:bg-ember selection:text-void;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ember);
+    outline-offset: 3px;
+  }
+}
+
+.text-ember-gradient {
+  background: var(--ember-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.font-editorial-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Signature fiery atmospheric washes matching reference direction */
+.hero-ember-wash {
+  background:
+    radial-gradient(ellipse 68% 62% at 48% 22%, rgba(255, 86, 28, 0.72) 0%, rgba(217, 43, 18, 0.36) 38%, rgba(24, 6, 3, 0) 72%),
+    radial-gradient(ellipse 46% 54% at 14% 12%, rgba(255, 118, 36, 0.56) 0%, rgba(190, 34, 14, 0.22) 44%, transparent 74%);
+}
+
+.ember-glow {
+  background: radial-gradient(
+    ellipse 62% 54% at 50% 50%,
+    rgba(255, 87, 34, 0.32) 0%,
+    rgba(217, 43, 18, 0.14) 44%,
+    transparent 76%
+  );
+}
+
+.ember-side-wash {
+  background: radial-gradient(
+    ellipse 52% 68% at 96% 56%,
+    rgba(255, 92, 24, 0.58) 0%,
+    rgba(200, 34, 13, 0.26) 42%,
+    transparent 72%
+  );
+}
+
+.ember-card-gradient {
+  background:
+    radial-gradient(circle at 22% 24%, rgba(255, 110, 36, 0.92) 0%, rgba(196, 32, 12, 0.78) 42%, rgba(12, 4, 2, 0.98) 88%);
 }
 
 .material-symbols-outlined {
   font-variation-settings:
     'FILL' 0,
-    'wght' 400,
+    'wght' 300,
     'GRAD' 0,
-    'opsz' 24;
-}
-
-.asymmetric-shape {
-  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-}
-
-.signature-font {
-  font-family: 'Caveat', cursive;
-  font-style: normal;
-  letter-spacing: 0;
-}
-
-.marquee-container {
-  display: flex;
-  overflow: hidden;
-  user-select: none;
-  gap: 2rem;
-}
-
-.marquee-content {
-  flex-shrink: 0;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  gap: 2rem;
-  min-width: 100%;
-  animation: scroll 70s linear infinite;
+    'opsz' 20;
+  line-height: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-  .marquee-content,
   .animate-scroll,
-  .animate-scroll-reverse,
-  .animate-scroll-slow {
+  .animate-pulse-ember,
+  .hero-stack-track,
+  .hero-marquee-track {
     animation: none !important;
   }
+}
+
+.hero-badge-viewport {
+  position: relative;
+  flex: 1;
+  height: 24px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
+}
+
+.hero-marquee-viewport {
+  overflow: hidden;
+  width: 100%;
+  transform: translateZ(0);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+.hero-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: max-content;
+  gap: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-marquee-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hero-marquee-item {
+  width: 25vw;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .hero-marquee-item {
+    width: 20vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-marquee-item {
+    width: calc(min(1320px, calc(100vw - 64px)) / 9);
+  }
+}
+
+@keyframes hero-stack-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-stack-track {
+  display: flex;
+  width: max-content;
+  animation: hero-stack-scroll 34s linear infinite;
+}
+
+.hero-stack-wrap:hover .hero-stack-track {
+  animation-play-state: paused;
+}
+
+/* Long-form blog dark prose */
+.editorial-prose {
+  color: #cfcbc4;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.editorial-prose h2,
+.editorial-prose h3,
+.editorial-prose h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  color: #f4f2ed !important;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.editorial-prose h3 {
+  font-size: 1.5rem;
+}
+
+.editorial-prose p {
+  margin-bottom: 1.35rem;
+  color: #c8c4bc;
+}
+
+.editorial-prose strong {
+  color: #f4f2ed;
+  font-weight: 600;
+}
+
+.editorial-prose ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+}
+
+.editorial-prose ul li {
+  position: relative;
+  padding-left: 1.35rem;
+  margin-bottom: 0.75rem;
+  color: #c8c4bc;
+}
+
+.editorial-prose ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 6px;
+  height: 1px;
+  background-color: #ff5722;
+}
+
+.editorial-prose code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875em;
+  background: #181818;
+  color: #ff8a65;
+  padding: 0.15em 0.45em;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+
+.editorial-prose a {
+  color: #ff7043;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

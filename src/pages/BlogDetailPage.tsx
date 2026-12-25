@@ -1,111 +1,104 @@
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
-import { getBlogById } from '@/data/portfolio';
-import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { PillButtonLink } from '@/components/ui/PillButton';
+import { getBlogById, getNextBlog, site } from '@/data/portfolio';
 
 export default function BlogDetailPage() {
   const { id } = useParams<{ id: string }>();
   const item = id ? getBlogById(id) : undefined;
+  const nextBlog = id ? getNextBlog(id) : undefined;
 
   if (!item) {
     return (
-      <section className="pt-32 pb-24 px-6 text-center">
-        <h1 className="font-headline text-2xl text-green mb-4">Article not found</h1>
-        <Link to="/blogs" className="text-yellow font-bold hover:underline">
-          Back to blogs
+      <section className="min-h-[70vh] flex flex-col items-center justify-center px-6 bg-obsidian text-center">
+        <h1 className="font-headline text-3xl text-ink mb-4">Article not found</h1>
+        <Link to="/blogs" className="text-sm text-ember hover:underline">
+          ← Back to writing
         </Link>
       </section>
     );
   }
 
-  const meta = (item.excerpt ?? item.content).slice(0, 155);
+  const meta = (item.excerpt ?? item.content.replace(/<[^>]+>/g, '')).slice(0, 155);
 
   return (
     <>
       <Helmet>
-        <title>{item.title} | Manish Portfolio</title>
+        <title>{item.title} | Manish Gupta</title>
         <meta name="description" content={meta} />
+        <link rel="canonical" href={`https://techmanish.com/blog/${item.id}`} />
       </Helmet>
-      <article className="pt-28 md:pt-36 pb-8 bg-white">
-        <div className="max-w-5xl mx-auto px-6 md:px-8">
-          <ScrollReveal>
-            {/* Dynamic Breadcrumbs */}
-            <div className="flex items-center gap-2 font-body text-[12px] md:text-[13px] text-green/60 mb-4">
-              <Link to="/" className="hover:underline">
-                Home
-              </Link>
-              <span className="text-green/30">/</span>
-              <Link to="/blogs" className="hover:underline">
-                Blogs
-              </Link>
-              <span className="text-green/30">/</span>
-              <span className="text-green/60 pointer-events-none">{item.title}</span>
-            </div>
 
-            <h1 className="font-headline font-bold text-4xl md:text-5xl lg:text-6xl text-green leading-[1.1] tracking-tight mb-8">
-              {item.title}
-            </h1>
-            
-            {/* Excerpt */}
-            <div className="flex flex-col md:flex-row gap-6 justify-between items-start md:items-center mb-8">
-              {item.excerpt && (
-                <p className="font-body text-xl text-green/80 leading-relaxed max-w-4xl">
-                  {item.excerpt}
-                </p>
-              )}
-            </div>
+      <article className="bg-obsidian pt-32 md:pt-40 pb-20 md:pb-28">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
+          <Link
+            to="/blogs"
+            className="inline-block font-body text-sm text-ash hover:text-ink transition-colors mb-10"
+          >
+            ← Blog
+          </Link>
 
-            <div className="flex flex-wrap gap-2 mb-12">
-              {item.category && (
-                <span className="bg-yellow/20 text-green font-headline font-bold text-[13px] px-4 py-1.5 rounded-full">
-                  {item.category}
-                </span>
-              )}
-              <span className="bg-yellow/20 text-green font-headline font-bold text-[13px] px-4 py-1.5 rounded-full">
-                {item.date}
-              </span>
-              <span className="bg-yellow/20 text-green font-headline font-bold text-[13px] px-4 py-1.5 rounded-full flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[16px]">schedule</span> {item.time}
-              </span>
-            </div>
+          <p className="font-mono text-xs text-ember mb-4">
+            {item.category ?? 'Engineering'} · {item.date} · {item.time}
+          </p>
 
-            <div className="rounded-lg overflow-hidden shadow-sm relative group h-[300px] md:h-[500px] mb-16">
-              <img
-                src={item.image}
-                alt={item.title}
-                width={1200}
-                height={750}
-                loading="eager"
-                decoding="async"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-              />
-            </div>
-          </ScrollReveal>
+          <h1 className="font-headline font-semibold text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.08] tracking-[-0.035em] text-ink mb-6">
+            {item.title}
+          </h1>
 
-          <ScrollReveal delay={0.1}>
-            <div className="rounded-3xl bg-white px-6 md:px-10 py-8 md:py-12 border border-black/5 shadow-sm mb-16">
-              <div 
-                className="font-body text-green/85 text-[17px] leading-[1.75]"
-                dangerouslySetInnerHTML={{ __html: item.content }}
-              />
-            </div>
-          </ScrollReveal>
+          {item.excerpt && (
+            <p className="font-body text-lg text-stone leading-relaxed mb-12">
+              {item.excerpt}
+            </p>
+          )}
+        </div>
+
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 mb-14">
+          <div className="aspect-[16/9] bg-surface overflow-hidden">
+            <img
+              src={item.image}
+              alt={item.title}
+              width={1200}
+              height={675}
+              loading="eager"
+              className="w-full h-full object-cover brightness-[0.9]"
+            />
+          </div>
+        </div>
+
+        <div className="max-w-[66ch] mx-auto px-5 sm:px-8">
+          <div
+            className="editorial-prose"
+            dangerouslySetInnerHTML={{ __html: item.content }}
+          />
+
+          <div className="mt-16 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm font-body text-stone">
+            <p>
+              Written by{' '}
+              <Link to="/about" className="text-ink hover:text-ember transition-colors">
+                {site.heroName}
+              </Link>{' '}
+              · Software Engineer, Mumbai
+            </p>
+            <Link to="/contact" className="text-ember hover:text-ink transition-colors">
+              Discuss this topic →
+            </Link>
+          </div>
         </div>
       </article>
 
-      {/* Call to Action */}
-      <section className="bg-green py-20 md:py-24">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 flex flex-col md:flex-row items-center justify-between gap-10">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-headline font-bold text-white leading-[1.2] w-full max-w-3xl text-center md:text-left">
-            Let&apos;s Create an <span className="text-yellow">Amazing</span> <br className="hidden md:block" />
-            <span className="text-yellow italic font-normal">Project</span> Together!
-          </h2>
-          <div className="shrink-0">
-            <PillButtonLink to={{ pathname: '/', hash: 'contact' }} label="Contact Me" />
+      {nextBlog && (
+        <section className="bg-void py-20 border-t border-white/[0.08]">
+          <div className="max-w-3xl mx-auto px-5 sm:px-8">
+            <p className="font-body text-xs text-ash mb-3">Next Article</p>
+            <Link
+              to={`/blog/${nextBlog.id}`}
+              className="font-headline font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-ink hover:text-ember transition-colors"
+            >
+              {nextBlog.title} →
+            </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }
