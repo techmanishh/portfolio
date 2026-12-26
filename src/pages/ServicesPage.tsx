@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { getServiceById, faqs } from '@/data/portfolio';
 import { CAPABILITY_PILLARS, WORKING_RHYTHM } from '@/data/capabilities';
 
@@ -74,7 +73,7 @@ export default function ServicesPage() {
                         </h3>
                         <span
                           aria-hidden="true"
-                          className="text-ash group-hover:text-ember group-hover:translate-x-1 transition-all shrink-0"
+                          className="text-ash group-hover:text-ember group-hover:translate-x-1 transition-[transform,color] duration-200 ease-[var(--ease-editorial)] shrink-0 motion-reduce:transition-none motion-reduce:transform-none"
                         >
                           →
                         </span>
@@ -133,11 +132,15 @@ export default function ServicesPage() {
           <div className="lg:col-span-8 border-t border-white/[0.08]">
             {faqs.map((item, idx) => {
               const isOpen = openFaq === idx;
+              const panelId = `services-faq-panel-${idx}`;
+              const btnId = `services-faq-btn-${idx}`;
               return (
                 <div key={item.q} className="border-b border-white/[0.08]">
                   <button
+                    id={btnId}
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={panelId}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full py-6 flex items-center justify-between gap-6 text-left cursor-pointer"
                   >
@@ -146,28 +149,28 @@ export default function ServicesPage() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`font-mono text-lg transition-transform duration-200 ${
+                      className={`font-mono text-lg transition-[transform,color] duration-200 ease-[var(--ease-editorial)] motion-reduce:transition-none motion-reduce:transform-none ${
                         isOpen ? 'text-ember rotate-45' : 'text-ash'
                       }`}
                     >
                       +
                     </span>
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.24 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="font-body text-[15px] text-stone leading-relaxed pb-6 max-w-[64ch]">
-                          {item.a}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={btnId}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-[280ms] ease-[var(--ease-editorial)] motion-reduce:transition-none ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="font-body text-[15px] text-stone leading-relaxed pb-6 max-w-[64ch]">
+                        {item.a}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               );
             })}

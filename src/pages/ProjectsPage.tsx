@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { projects } from '@/data/portfolio';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 
 const CATEGORIES = [
   { id: 'all', label: 'All' },
@@ -16,8 +17,6 @@ const CATEGORY_NAME: Record<string, string> = {
   website: 'Web Experience',
   ecom: 'E-Commerce',
 };
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function ProjectsPage() {
   const [filter, setFilter] = useState<string>('all');
@@ -43,7 +42,7 @@ export default function ProjectsPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/[0.08]">
               <div>
-                <h1 className="font-headline font-semibold text-[clamp(2.75rem,6vw,5rem)] leading-[0.96] tracking-[-0.04em] text-ink mb-4 uppercase">
+                <h1 className="font-headline font-semibold text-[clamp(2.75rem,6vw,5rem)] leading-[0.96] tracking-[-0.04em] text-ink mb-4">
                   Work Archive
                 </h1>
               <p className="font-body text-base text-stone max-w-[52ch]">
@@ -114,7 +113,7 @@ export default function ProjectsPage() {
                     <motion.span
                       layoutId="work-filter-line"
                       className="absolute left-0 right-0 bottom-0 h-[1px] bg-ember"
-                      transition={{ duration: 0.25, ease: EASE }}
+                      transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE.editorial }}
                     />
                   )}
                 </button>
@@ -131,10 +130,10 @@ export default function ProjectsPage() {
             {view === 'editorial' ? (
               <motion.div
                 key={`editorial-${filter}`}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.35, ease: EASE }}
+                transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE.editorial }}
                 className="space-y-24 md:space-y-32"
               >
                 {filtered.map((project, idx) => {
@@ -149,7 +148,7 @@ export default function ProjectsPage() {
                     >
                       <Link
                         to={`/project/${project.id}`}
-                        className={`lg:col-span-7 block overflow-hidden bg-surface aspect-[16/10] ${
+                        className={`relative lg:col-span-7 block overflow-hidden bg-surface aspect-[16/10] ${
                           reversed ? 'lg:order-2' : ''
                         }`}
                       >
@@ -160,7 +159,12 @@ export default function ProjectsPage() {
                           height={688}
                           loading={idx === 0 ? 'eager' : 'lazy'}
                           decoding="async"
-                          className="w-full h-full object-cover brightness-[0.88] contrast-[1.04] group-hover:scale-[1.03] group-hover:brightness-100 transition-all duration-700 ease-out"
+                          fetchPriority={idx === 0 ? 'high' : undefined}
+                          className="w-full h-full object-cover contrast-[1.04] group-hover:scale-[1.03] transition-transform duration-500 ease-[var(--ease-editorial)] motion-reduce:transition-none motion-reduce:transform-none"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-void/15 group-hover:opacity-0 transition-opacity duration-300 ease-[var(--ease-editorial)] pointer-events-none motion-reduce:transition-none"
                         />
                       </Link>
 
@@ -224,10 +228,10 @@ export default function ProjectsPage() {
             ) : (
               <motion.div
                 key={`index-${filter}`}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.3, ease: EASE }}
+                transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE.editorial }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
               >
                 <div className="lg:col-span-8 border-t border-white/[0.08]">
@@ -265,10 +269,13 @@ export default function ProjectsPage() {
                           key={(hoveredProject ?? filtered[0]).id}
                           src={(hoveredProject ?? filtered[0]).image}
                           alt={(hoveredProject ?? filtered[0]).title}
+                          width={1344}
+                          height={756}
+                          decoding="async"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
-                          transition={{ duration: 0.25 }}
+                          transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE.editorial }}
                           className="w-full h-full object-cover brightness-[0.9]"
                         />
                       )}

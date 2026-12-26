@@ -212,9 +212,9 @@ export default function ContactPage() {
               <div className="pt-6 border-t border-white/[0.08] space-y-3">
                 <p className="font-headline text-base text-ink">What helps me reply faster</p>
                 <ul className="space-y-2 text-sm font-body text-stone">
-                  <li>— What you are building or improving</li>
-                  <li>— Rough timeline and whether design/backend already exist</li>
-                  <li>— Any constraints, integrations, or target launch date</li>
+                  <li className="flex gap-2.5 items-start"><span className="mt-2 w-1 h-1 rounded-full bg-ember shrink-0" aria-hidden="true" /><span>What you are building or improving</span></li>
+                  <li className="flex gap-2.5 items-start"><span className="mt-2 w-1 h-1 rounded-full bg-ember shrink-0" aria-hidden="true" /><span>Rough timeline and whether design/backend already exist</span></li>
+                  <li className="flex gap-2.5 items-start"><span className="mt-2 w-1 h-1 rounded-full bg-ember shrink-0" aria-hidden="true" /><span>Any constraints, integrations, or target launch date</span></li>
                 </ul>
                 <p className="pt-3 text-xs text-ash">
                   Looking for quick answers on engagement process?{' '}
@@ -381,14 +381,14 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={status === 'sending'}
-                    className="group inline-flex items-center gap-3 px-7 py-3.5 bg-ember text-obsidian font-body text-sm font-medium rounded-[2px] hover:bg-ink transition-colors disabled:opacity-50 cursor-pointer"
+                    className="group inline-flex items-center gap-3 px-7 py-3.5 bg-ember text-void font-body text-sm font-semibold rounded-[2px] hover:bg-ink transition-colors duration-200 disabled:opacity-50 cursor-pointer"
                   >
                     <span>
                       {status === 'sending' ? contactForm.sendingLabel : contactForm.submitLabel}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="transition-transform group-hover:translate-x-0.5"
+                      className="transition-transform duration-200 ease-[var(--ease-editorial)] group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                     >
                       →
                     </span>

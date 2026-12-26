@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { getProjectById, getNextProject } from '@/data/portfolio';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 
 export default function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -95,16 +97,24 @@ export default function ProjectDetailPage() {
 
           {/* Hero visual plate + subtle thumbnail switcher */}
           <div className="space-y-4">
-            <div className="aspect-[16/9] bg-surface overflow-hidden">
-              <img
-                src={currentImage}
-                alt={item.title}
-                width={1400}
-                height={788}
-                loading="eager"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
+            <div className="relative aspect-[16/9] bg-surface overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={currentImage}
+                  src={currentImage}
+                  alt={item.title}
+                  width={1400}
+                  height={788}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE.editorial }}
+                  className="w-full h-full object-cover"
+                />
+              </AnimatePresence>
             </div>
 
             {allImages.length > 1 && (
@@ -118,16 +128,19 @@ export default function ProjectDetailPage() {
                       onClick={() => setActiveImage(src)}
                       aria-label={`View image ${i + 1}`}
                       aria-pressed={active}
-                      className={`shrink-0 w-28 sm:w-36 aspect-[16/10] overflow-hidden border transition-opacity cursor-pointer ${
+                      className={`shrink-0 w-28 sm:w-36 aspect-[16/10] overflow-hidden border transition-[opacity,border-color] duration-200 ease-[var(--ease-editorial)] cursor-pointer ${
                         active
                           ? 'border-ember opacity-100'
-                          : 'border-white/10 opacity-50 hover:opacity-90'
+                          : 'border-white/10 opacity-55 hover:opacity-95'
                       }`}
                     >
                       <img
                         src={src}
                         alt={`${shortTitle} screen ${i + 1}`}
+                        width={160}
+                        height={100}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                       />
                     </button>
@@ -211,7 +224,7 @@ export default function ProjectDetailPage() {
                   <ul className="space-y-4 font-body text-[15px] text-ink/90 leading-relaxed">
                     {item.highlights.map((h, i) => (
                       <li key={i} className="flex gap-3 border-b border-white/[0.06] pb-4 last:border-0">
-                        <span className="text-ember shrink-0">—</span>
+                        <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-ember shrink-0" aria-hidden="true" />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -275,7 +288,7 @@ export default function ProjectDetailPage() {
               className="group inline-flex items-baseline gap-4 font-headline font-semibold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ink hover:text-ember transition-colors"
             >
               <span>{nextProject.title.split('—')[0].trim()}</span>
-              <span aria-hidden="true" className="text-ember group-hover:translate-x-1 transition-transform">
+              <span aria-hidden="true" className="text-ember group-hover:translate-x-1 transition-transform duration-200 ease-[var(--ease-editorial)] motion-reduce:transition-none motion-reduce:transform-none">
                 →
               </span>
             </Link>

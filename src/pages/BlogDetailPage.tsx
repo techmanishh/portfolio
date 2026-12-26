@@ -60,6 +60,8 @@ export default function BlogDetailPage() {
               width={1200}
               height={675}
               loading="eager"
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-full object-cover brightness-[0.9]"
             />
           </div>

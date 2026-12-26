@@ -50,7 +50,7 @@ export default function ServiceDetailPage() {
               </p>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 px-6 py-3.5 bg-ember text-obsidian font-body text-sm font-medium rounded-[2px] hover:bg-ink transition-colors"
+                className="inline-flex items-center gap-3 px-6 py-3.5 bg-ember text-void font-body text-sm font-semibold rounded-[2px] hover:bg-ink transition-colors duration-200"
               >
                 Discuss this scope →
               </Link>
@@ -59,8 +59,13 @@ export default function ServiceDetailPage() {
               <div className="lg:col-span-5">
                 <div className="aspect-[4/3] overflow-hidden bg-void rounded-2xl border border-white/[0.08]">
                   <img
-                    src="/images/theme/pillar-amber-glass.jpg"
+                    src="/images/theme/pillar-amber-glass.webp"
                     alt={item.title}
+                    width={1152}
+                    height={864}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-full object-cover brightness-[0.95] contrast-[1.04]"
                   />
                 </div>
@@ -89,7 +94,7 @@ export default function ServiceDetailPage() {
               <ul className="space-y-3.5 font-body text-sm text-stone leading-relaxed">
                 {item.services_included.map((line) => (
                   <li key={line} className="flex gap-3 pb-3.5 border-b border-white/[0.06] last:border-0">
-                    <span className="text-ember">—</span>
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-ember shrink-0" aria-hidden="true" />
                     <span>{line}</span>
                   </li>
                 ))}
@@ -161,12 +166,19 @@ export default function ServiceDetailPage() {
                     to={`/project/${proj.id}`}
                     className="group block"
                   >
-                    <div className="aspect-[16/10] bg-surface overflow-hidden mb-4">
+                    <div className="relative aspect-[16/10] bg-surface overflow-hidden mb-4">
                       <img
                         src={proj.image}
                         alt={proj.title}
+                        width={1344}
+                        height={756}
                         loading="lazy"
-                        className="w-full h-full object-cover brightness-[0.88] group-hover:scale-[1.03] transition-transform duration-500"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-[var(--ease-editorial)] motion-reduce:transition-none motion-reduce:transform-none"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-void/15 group-hover:opacity-0 transition-opacity duration-300 ease-[var(--ease-editorial)] pointer-events-none motion-reduce:transition-none"
                       />
                     </div>
                     <h3 className="font-headline text-xl font-medium text-ink group-hover:text-ember transition-colors">

@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { blogs } from '@/data/portfolio';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 
 export default function BlogsPage() {
   const categories = [
@@ -57,6 +58,7 @@ export default function BlogsPage() {
                       <motion.span
                         layoutId="writing-filter-line"
                         className="absolute left-0 right-0 bottom-0 h-[1px] bg-ember"
+                        transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE.editorial }}
                       />
                     )}
                   </button>
@@ -75,14 +77,20 @@ export default function BlogsPage() {
               to={`/blog/${lead.id}`}
               className="group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pb-20 border-b border-white/[0.08] mb-12"
             >
-              <div className="lg:col-span-7 aspect-[16/10] bg-surface overflow-hidden">
+              <div className="relative lg:col-span-7 aspect-[16/10] bg-surface overflow-hidden">
                 <img
                   src={lead.image}
                   alt={lead.title}
                   width={1100}
                   height={688}
                   loading="eager"
-                  className="w-full h-full object-cover brightness-[0.86] group-hover:scale-[1.03] group-hover:brightness-100 transition-all duration-700"
+                  decoding="async"
+                  fetchPriority="high"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-[var(--ease-editorial)] motion-reduce:transition-none motion-reduce:transform-none"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-void/15 group-hover:opacity-0 transition-opacity duration-300 ease-[var(--ease-editorial)] pointer-events-none motion-reduce:transition-none"
                 />
               </div>
               <div className="lg:col-span-5 space-y-4">

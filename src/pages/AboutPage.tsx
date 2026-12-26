@@ -4,8 +4,7 @@ import { motion } from 'framer-motion';
 import { site, workItems, educationItems, certifications } from '@/data/portfolio';
 import { STACK_LAYERS } from '@/data/capabilities';
 import { DownloadResumeButton } from '@/components/ui/DownloadResumeButton';
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 
 export default function AboutPage() {
   const { about } = site;
@@ -26,9 +25,9 @@ export default function AboutPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: EASE }}
+              transition={{ duration: MOTION_DURATION.reveal, ease: MOTION_EASE.editorial }}
               className="lg:col-span-7 space-y-8"
             >
               <h1 className="font-headline font-semibold text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] tracking-[-0.04em] text-ink">
@@ -57,9 +56,9 @@ export default function AboutPage() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
+              transition={{ duration: MOTION_DURATION.reveal, delay: 0.08, ease: MOTION_EASE.editorial }}
               className="lg:col-span-5"
             >
               <div className="relative aspect-[4/5] max-w-[420px] lg:ml-auto mb-8 flex items-end justify-center overflow-hidden">
@@ -77,6 +76,8 @@ export default function AboutPage() {
                   width={725}
                   height={1249}
                   loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                   className="relative z-10 h-full w-auto object-contain object-bottom grayscale contrast-[1.14] brightness-[0.88]"
                   style={{
                     maskImage: 'linear-gradient(to bottom, black 78%, transparent 98%)',

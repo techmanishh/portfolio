@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { site } from '@/data/portfolio';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 
 const NAV = [
   { label: 'Work', to: '/projects', match: (p: string) => p === '/projects' || p.startsWith('/project/') },
@@ -16,7 +17,25 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const sentinel = document.getElementById('nav-scroll-sentinel');
+    if (sentinel && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        ([entry]) => setScrolled(!entry.isIntersecting),
+        { threshold: 0 },
+      );
+      observer.observe(sentinel);
+      return () => observer.disconnect();
+    }
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 24);
+        ticking = false;
+      });
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -41,7 +60,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transform-gpu transition-[background-color,border-color,box-shadow] duration-[260ms] ease-[var(--ease-editorial)] ${
           scrolled
             ? 'bg-void/65 backdrop-blur-xl backdrop-saturate-150 border-b border-white/[0.12] shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
             : 'bg-transparent border-b border-transparent'
@@ -79,7 +98,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-active-underline"
                       className="absolute left-0 right-0 -bottom-0.5 h-[1px] bg-ember"
-                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE.editorial }}
                     />
                   )}
                 </Link>
@@ -123,7 +142,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE.editorial }}
             className="fixed inset-0 z-40 md:hidden bg-void flex flex-col justify-between pt-28 pb-10 px-6 overflow-y-auto"
           >
             <div className="flex flex-col border-t border-white/[0.08]">
@@ -136,9 +155,13 @@ export function Navbar() {
                 return (
                   <motion.div
                     key={item.to}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.04, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{
+                      delay: idx * 0.035,
+                      duration: MOTION_DURATION.base,
+                      ease: MOTION_EASE.editorial,
+                    }}
                   >
                     <Link
                       to={item.to}

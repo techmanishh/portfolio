@@ -37,10 +37,13 @@ Gradient: `linear-gradient(135deg, #FF7A18 0%, #FF5018 52%, #DC2616 100%)`. Used
 - Hairline horizontal rules (`border-t border-white/[0.08]`) establish rhythm between sections.
 
 ## 5. Motion Principles
-- Easing: `[0.22, 1, 0.36, 1]` (crisp editorial deceleration)
-- Top viewport scroll progress bar via `useScroll` + `useSpring`
-- Scroll-triggered reveals with `viewport={{ once: true, amount: 0.15 }}`
-- Respects `prefers-reduced-motion` globally via `<MotionConfig reducedMotion="user">` and CSS `@media (prefers-reduced-motion: reduce)`
+- Canonical tokens in `src/lib/motion.ts` (`MOTION_EASE`, `MOTION_DURATION`, `MOTION_SPRING`, `VIEWPORT_ONCE`) and CSS variables in `src/index.css`
+- Primary easing: `[0.22, 1, 0.36, 1]` (crisp editorial deceleration); GPU-composited `transform` and `opacity` only
+- Top viewport scroll progress bar via `useScroll` + `useSpring` (direct `scrollYProgress` under reduced motion)
+- Zero scroll event listeners for threshold UI (`IntersectionObserver` sentinels for `Navbar` and `ScrollToTopButton`)
+- Scroll-triggered reveals with `viewport={{ once: true, amount: 0.12 }}`
+- Respects `prefers-reduced-motion` globally via `<MotionConfig reducedMotion="user">`, CSS `@media (prefers-reduced-motion: reduce)`, and JS guards for parallax, marquee RAF, and smooth scrolling
+- Full standards documented in `docs/DESIGN_SYSTEM.md`, `docs/TECHNICAL_REQUIREMENTS.md`, and `docs/WEBSITE_STRATEGY.md`
 
 ## 6. Accessibility
 - All normal text contrast ≥ 4.5:1 against dark surfaces

@@ -4,11 +4,11 @@
       "id": "urbanlogic-cms",
       "order": 1,
       "category": "saas",
-      "image": "/images/theme/project-urban-logic.jpg",
+      "image": "/images/theme/project-urban-logic.webp",
       "gallery": [
-        "/images/theme/project-urban-logic.jpg",
-        "/images/theme/pillar-amber-glass.jpg",
-        "/images/theme/light-trails-ember.jpg"
+        "/images/theme/project-urban-logic.webp",
+        "/images/theme/pillar-amber-glass.webp",
+        "/images/theme/light-trails-ember.webp"
       ],
       "title": "Urban Logic — Real Estate Board Package Platform",
       "live_url": "",
@@ -84,10 +84,10 @@
       "id": "expresstrackers-website",
       "order": 2,
       "category": "website",
-      "image": "/images/theme/project-logistics.jpg",
+      "image": "/images/theme/project-logistics.webp",
       "gallery": [
-        "/images/theme/project-logistics.jpg",
-        "/images/theme/light-trails-ember.jpg"
+        "/images/theme/project-logistics.webp",
+        "/images/theme/light-trails-ember.webp"
       ],
       "title": "Express Trackers — Logistics & Freight Forwarding Website",
       "live_url": "https://expresstrackers.in",
@@ -148,10 +148,10 @@
       "id": "hanusan-pharmaceutical",
       "order": 3,
       "category": "ecom",
-      "image": "/images/theme/project-hanusan.jpg",
+      "image": "/images/theme/project-hanusan.webp",
       "gallery": [
-        "/images/theme/project-hanusan.jpg",
-        "/images/theme/metallic-ring-ember.jpg"
+        "/images/theme/project-hanusan.webp",
+        "/images/theme/metallic-ring-ember.webp"
       ],
       "title": "Hanusan Pharmaceutical — D2C Nutraceutical E-Commerce Store",
       "live_url": "https://hanusanpharmaceutical.com",
@@ -225,10 +225,10 @@
       "id": "punchkraft-website",
       "order": 2,
       "category": "website",
-      "image": "/images/theme/project-punchkraft.jpg",
+      "image": "/images/theme/project-punchkraft.webp",
       "gallery": [
-        "/images/theme/project-punchkraft.jpg",
-        "/images/theme/metallic-ring-ember.jpg"
+        "/images/theme/project-punchkraft.webp",
+        "/images/theme/metallic-ring-ember.webp"
       ],
       "title": "Punch Kraft — Wooden Die Manufacturing Website & Local SEO",
       "live_url": "https://punchkraft-devataent.in",
@@ -294,10 +294,10 @@
       "id": "energy-transition-platform",
       "order": 4,
       "category": "saas",
-      "image": "/images/theme/project-energy-transition.jpg",
+      "image": "/images/theme/project-energy-transition.webp",
       "gallery": [
-        "/images/theme/project-energy-transition.jpg",
-        "/images/theme/light-trails-ember.jpg"
+        "/images/theme/project-energy-transition.webp",
+        "/images/theme/light-trails-ember.webp"
       ],
       "title": "Energy Transition Platform — South Asia Clean Energy Data Hub",
       "live_url": "https://energytransitionplatform.org",
@@ -368,10 +368,10 @@
       "id": "iced-niti-aayog",
       "order": 5,
       "category": "saas",
-      "image": "/images/theme/project-iced-data.jpg",
+      "image": "/images/theme/project-iced-data.webp",
       "gallery": [
-        "/images/theme/project-iced-data.jpg",
-        "/images/theme/pillar-amber-glass.jpg"
+        "/images/theme/project-iced-data.webp",
+        "/images/theme/pillar-amber-glass.webp"
       ],
       "title": "ICED — India Climate & Energy Dashboard (NITI Aayog)",
       "live_url": "https://iced.niti.gov.in",

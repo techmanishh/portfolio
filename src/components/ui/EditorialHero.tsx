@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -9,8 +8,9 @@ import {
   useTransform,
 } from 'framer-motion';
 import { site } from '@/data/portfolio';
+import { MOTION_DURATION, MOTION_EASE, MOTION_SPRING } from '@/lib/motion';
+import { scrollToHash } from '@/lib/scroll';
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 const CALL_URL = 'https://wa.me/919768809635?text=Hi%20Manish%2C%20I%27d%20like%20to%20book%20a%20free%20call.';
 
 const BADGE_MESSAGES = [
@@ -21,10 +21,10 @@ const BADGE_MESSAGES = [
 ];
 
 const SERVICE_CHIPS = [
-  { label: 'SaaS & MVPs', to: '/services#product-saas' },
-  { label: 'AI Automation', to: '/services#ai-automation' },
-  { label: 'Backend & APIs', to: '/services#web-systems' },
-  { label: 'Websites', to: '/services#commerce-platforms' },
+  { label: 'SaaS & MVPs', to: '#saas' },
+  { label: 'AI Automation', to: '#ai' },
+  { label: 'Backend & APIs', to: '#api' },
+  { label: 'Websites', to: '#web' },
 ];
 
 const HERO_STATS = [
@@ -220,60 +220,123 @@ const TOOLS = [
   },
 ];
 
-const BADGE_HOLD_MS = 3800;
+const TYPE_SPEED_MS = 30;
+const DELETE_SPEED_MS = 18;
+const TYPE_HOLD_MS = 3000;
+const TYPE_EMPTY_PAUSE_MS = 180;
+
+type BadgePhase = 'holding' | 'deleting' | 'typing';
 
 function RotatingBadge() {
   const prefersReduced = useReducedMotion();
-  const [index, setIndex] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const pausedStateRef = useRef({ hovered: false, focused: false, offscreen: false });
   const [paused, setPaused] = useState(false);
+  const [msgIndex, setMsgIndex] = useState(0);
+  const [charCount, setCharCount] = useState(BADGE_MESSAGES[0].length);
+  const [phase, setPhase] = useState<BadgePhase>('holding');
+
+  const syncPaused = () => {
+    const { hovered, focused, offscreen } = pausedStateRef.current;
+    setPaused(hovered || focused || offscreen || document.hidden);
+  };
+
+  // Pause typing when offscreen or tab is hidden
+  useEffect(() => {
+    if (prefersReduced) return;
+    const node = rootRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        pausedStateRef.current.offscreen = !entry.isIntersecting;
+        syncPaused();
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(node);
+    document.addEventListener('visibilitychange', syncPaused);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', syncPaused);
+    };
+  }, [prefersReduced]);
 
   useEffect(() => {
     if (prefersReduced || paused) return;
-    // Chained timeout gives every message ~3.3s of still reading time after entering
-    const timer = window.setTimeout(() => {
-      setIndex((prev) => (prev + 1) % BADGE_MESSAGES.length);
-    }, BADGE_HOLD_MS);
-    return () => window.clearTimeout(timer);
-  }, [index, prefersReduced, paused]);
 
-  const activeMessage = BADGE_MESSAGES[index];
+    const fullText = BADGE_MESSAGES[msgIndex];
+    let delay = TYPE_SPEED_MS;
+    let action: () => void;
+
+    if (phase === 'holding') {
+      delay = TYPE_HOLD_MS;
+      action = () => setPhase('deleting');
+    } else if (phase === 'deleting') {
+      if (charCount > 0) {
+        delay = DELETE_SPEED_MS;
+        action = () => setCharCount((prev) => prev - 1);
+      } else {
+        delay = TYPE_EMPTY_PAUSE_MS;
+        action = () => {
+          setMsgIndex((prev) => (prev + 1) % BADGE_MESSAGES.length);
+          setPhase('typing');
+        };
+      }
+    } else {
+      if (charCount < fullText.length) {
+        delay = TYPE_SPEED_MS;
+        action = () => setCharCount((prev) => prev + 1);
+      } else {
+        setPhase('holding');
+        return;
+      }
+    }
+
+    const timer = window.setTimeout(action, delay);
+    return () => window.clearTimeout(timer);
+  }, [prefersReduced, paused, msgIndex, charCount, phase]);
+
+  const currentMessage = prefersReduced ? BADGE_MESSAGES[0] : BADGE_MESSAGES[msgIndex];
+  const visibleText = prefersReduced ? BADGE_MESSAGES[0] : currentMessage.slice(0, charCount);
 
   return (
     <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      className="inline-flex items-center gap-2.5 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.09em] sm:tracking-[0.11em] text-ink/80 mb-4 h-6 w-[310px] sm:w-[390px] max-w-full"
+      ref={rootRef}
+      onMouseEnter={() => {
+        pausedStateRef.current.hovered = true;
+        syncPaused();
+      }}
+      onMouseLeave={() => {
+        pausedStateRef.current.hovered = false;
+        syncPaused();
+      }}
+      onFocus={() => {
+        pausedStateRef.current.focused = true;
+        syncPaused();
+      }}
+      onBlur={() => {
+        pausedStateRef.current.focused = false;
+        syncPaused();
+      }}
+      className="inline-flex items-center gap-2.5 font-mono text-[9px] sm:text-[10px] lg:text-[9px] xl:text-[10px] uppercase tracking-[0.06em] sm:tracking-[0.1em] lg:tracking-[0.04em] xl:tracking-[0.11em] text-ink/80 mb-4 h-6 w-[310px] sm:w-[390px] max-w-full"
     >
       <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ember opacity-75" />
+        {!prefersReduced && !paused && (
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ember opacity-75" />
+        )}
         <span className="relative inline-flex rounded-full h-2 w-2 bg-ember" />
       </span>
 
-      <span className="hero-badge-viewport text-left">
-        {prefersReduced ? (
-          <span className="block leading-6 whitespace-nowrap">{BADGE_MESSAGES[0]}</span>
-        ) : (
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={activeMessage}
-              initial={{ opacity: 0, y: 9 }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.45, ease: EASE },
-              }}
-              exit={{
-                opacity: 0,
-                y: -9,
-                transition: { duration: 0.3, ease: EASE },
-              }}
-              className="block leading-6 whitespace-nowrap will-change-transform"
-            >
-              {activeMessage}
-            </motion.span>
-          </AnimatePresence>
+      <span className="sr-only">{currentMessage}</span>
+
+      <span className="flex-1 min-w-0 text-left h-6 leading-6 whitespace-nowrap overflow-hidden" aria-hidden="true">
+        <span>{visibleText}</span>
+        {!prefersReduced && (
+          <span
+            className={`hero-badge-caret${phase === 'holding' ? ' hero-badge-caret-blink' : ''}`}
+          />
         )}
       </span>
     </div>
@@ -282,6 +345,7 @@ function RotatingBadge() {
 
 function TechMarqueeStrip() {
   const prefersReduced = useReducedMotion();
+  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const firstGroupRef = useRef<HTMLDivElement>(null);
   const hoveredRef = useRef(false);
@@ -289,11 +353,14 @@ function TechMarqueeStrip() {
 
   useEffect(() => {
     if (prefersReduced) return;
+    const viewport = viewportRef.current;
     const track = trackRef.current;
     const firstGroup = firstGroupRef.current;
-    if (!track || !firstGroup) return;
+    if (!viewport || !track || !firstGroup) return;
 
     let rafId = 0;
+    let isRunning = false;
+    let inView = true;
     let offset = 0;
     let lastTime = 0;
     let groupWidth = firstGroup.getBoundingClientRect().width;
@@ -302,18 +369,14 @@ function TechMarqueeStrip() {
     const baseDurationSec = 52;
     let currentSpeed = hasSpeed ? groupWidth / baseDurationSec : 0;
 
-    const ro = new ResizeObserver(() => {
-      const nextWidth = firstGroup.getBoundingClientRect().width;
-      if (nextWidth > 0) {
-        groupWidth = nextWidth;
-        offset = offset % groupWidth;
-        if (!hasSpeed) {
-          currentSpeed = groupWidth / baseDurationSec;
-          hasSpeed = true;
-        }
+    const stopLoop = () => {
+      if (isRunning) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        isRunning = false;
+        lastTime = 0;
       }
-    });
-    ro.observe(firstGroup);
+    };
 
     const tick = (now: number) => {
       if (!lastTime) {
@@ -334,14 +397,58 @@ function TechMarqueeStrip() {
         }
       }
 
-      rafId = requestAnimationFrame(tick);
+      if (isRunning) {
+        rafId = requestAnimationFrame(tick);
+      }
     };
 
-    rafId = requestAnimationFrame(tick);
+    const startLoop = () => {
+      if (!isRunning && inView && !document.hidden) {
+        isRunning = true;
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const ro = new ResizeObserver(() => {
+      const nextWidth = firstGroup.getBoundingClientRect().width;
+      if (nextWidth > 0) {
+        groupWidth = nextWidth;
+        offset = offset % groupWidth;
+        if (!hasSpeed) {
+          currentSpeed = groupWidth / baseDurationSec;
+          hasSpeed = true;
+        }
+      }
+    });
+    ro.observe(firstGroup);
+
+    const io =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            ([entry]) => {
+              inView = entry.isIntersecting;
+              if (inView && !document.hidden) startLoop();
+              else stopLoop();
+            },
+            { threshold: 0 },
+          )
+        : null;
+    io?.observe(viewport);
+
+    const onVisibility = () => {
+      if (document.hidden) stopLoop();
+      else if (inView) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
       ro.disconnect();
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [prefersReduced]);
 
@@ -375,7 +482,8 @@ function TechMarqueeStrip() {
       <span className="sr-only">Platforms and tools I work with: {toolListText}.</span>
 
       <div
-        className="relative hero-marquee-viewport"
+        ref={viewportRef}
+        className={`relative hero-marquee-viewport${prefersReduced ? ' is-reduced' : ''}`}
         onMouseEnter={() => {
           hoveredRef.current = true;
         }}
@@ -385,7 +493,7 @@ function TechMarqueeStrip() {
       >
         <div ref={trackRef} className="hero-marquee-track" aria-hidden="true">
           {renderGroup(false)}
-          {renderGroup(true)}
+          {!prefersReduced && renderGroup(true)}
         </div>
       </div>
     </div>
@@ -393,22 +501,23 @@ function TechMarqueeStrip() {
 }
 
 export function EditorialHero() {
+  const prefersReduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Subtle GPU-only mouse-tracked depth (zero React re-renders)
+  // Subtle GPU-only mouse-tracked depth (zero React re-renders, disabled for reduced motion)
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const springX = useSpring(rawX, { stiffness: 90, damping: 24, mass: 0.5 });
-  const springY = useSpring(rawY, { stiffness: 90, damping: 24, mass: 0.5 });
+  const springX = useSpring(rawX, MOTION_SPRING.parallax);
+  const springY = useSpring(rawY, MOTION_SPRING.parallax);
 
-  const glowX = useTransform(springX, [-0.5, 0.5], [-24, 24]);
-  const glowY = useTransform(springY, [-0.5, 0.5], [-16, 16]);
-  const avatarX = useTransform(springX, [-0.5, 0.5], [-9, 9]);
-  const avatarY = useTransform(springY, [-0.5, 0.5], [-5, 5]);
-  const titleX = useTransform(springX, [-0.5, 0.5], [14, -14]);
+  const glowX = useTransform(springX, [-0.5, 0.5], [-20, 20]);
+  const glowY = useTransform(springY, [-0.5, 0.5], [-14, 14]);
+  const avatarX = useTransform(springX, [-0.5, 0.5], [-8, 8]);
+  const avatarY = useTransform(springY, [-0.5, 0.5], [-4, 4]);
+  const titleX = useTransform(springX, [-0.5, 0.5], [10, -10]);
 
   const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return;
+    if (prefersReduced || e.pointerType !== 'mouse') return;
     const rect = sectionRef.current?.getBoundingClientRect();
     if (!rect) return;
     rawX.set((e.clientX - rect.left) / rect.width - 0.5);
@@ -416,6 +525,7 @@ export function EditorialHero() {
   };
 
   const handlePointerLeave = () => {
+    if (prefersReduced) return;
     rawX.set(0);
     rawY.set(0);
   };
@@ -431,12 +541,12 @@ export function EditorialHero() {
       <motion.div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none flex items-center justify-center"
-        style={{ x: glowX, y: glowY }}
+        style={prefersReduced ? undefined : { x: glowX, y: glowY }}
       >
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.72 }}
-          transition={{ duration: 0.9, ease: EASE }}
+          transition={{ duration: MOTION_DURATION.hero, ease: MOTION_EASE.editorial }}
           className="w-[100vw] max-w-[1320px] h-[88%] rounded-full"
           style={{
             background:
@@ -447,46 +557,47 @@ export function EditorialHero() {
 
       {/* Main 3-column centered-portrait composition */}
       <div className="relative z-10 flex-1 min-h-0 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="relative h-full grid grid-cols-1 lg:grid-cols-12 items-center lg:items-end gap-8 lg:gap-4 pt-4 lg:pt-0">
+        <div className="relative h-full grid grid-cols-1 lg:grid-cols-12 items-center lg:items-end gap-8 sm:gap-10 lg:gap-4 pt-4 lg:pt-0">
           {/* ── CENTERPIECE: 3D character cutout + overlapping GUPTA / MANISH wordmark ── */}
           <div className="lg:col-span-4 xl:col-span-4 lg:order-2 relative flex flex-col items-center justify-end h-full min-h-[360px] sm:min-h-[420px] lg:min-h-0">
             <motion.div
-              initial={{ opacity: 0, y: 26, scale: 0.96 }}
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.85, ease: EASE }}
-              style={{ x: avatarX, y: avatarY }}
+              transition={{ duration: MOTION_DURATION.hero, ease: MOTION_EASE.editorial }}
+              style={prefersReduced ? undefined : { x: avatarX, y: avatarY }}
               className="relative flex justify-center items-end h-[360px] sm:h-[430px] lg:h-[94%] max-h-[680px] w-full pointer-events-none select-none"
             >
               <img
-                src="/images/theme/manish-3d-cutout.png"
+                src="/images/theme/manish-3d-cutout.webp"
                 alt={`${site.heroName} 3D character portrait`}
                 width={640}
                 height={1033}
                 loading="eager"
                 decoding="async"
+                fetchPriority="high"
                 className="h-full w-auto object-contain object-bottom"
               />
             </motion.div>
 
             {/* Monumental overlapping ALL-CAPS wordmark: GUPTA (ember mono) / MANISH (condensed poster gradient) */}
             <motion.div
-              style={{ x: titleX }}
+              style={prefersReduced ? undefined : { x: titleX }}
               className="absolute inset-x-0 bottom-[16%] sm:bottom-[15%] lg:bottom-[17%] z-20 flex flex-col items-center text-center pointer-events-none select-none"
             >
               <motion.span
-                initial={{ opacity: 0, letterSpacing: '0.68em' }}
-                animate={{ opacity: 1, letterSpacing: '0.48em' }}
-                transition={{ duration: 0.75, delay: 0.28, ease: EASE }}
-                className="font-mono font-medium text-[11px] sm:text-xs uppercase text-ember mb-1.5 pl-[0.48em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.92)]"
+                initial={{ opacity: 0, y: 8, scale: 1.04 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: MOTION_DURATION.reveal, delay: 0.16, ease: MOTION_EASE.editorial }}
+                className="font-mono font-medium text-[11px] sm:text-xs uppercase tracking-[0.48em] text-ember mb-1.5 pl-[0.48em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.88)]"
               >
                 GUPTA
               </motion.span>
               <div className="overflow-hidden px-2">
                 <motion.h1
-                  initial={{ y: '105%', opacity: 0 }}
+                  initial={{ y: '100%', opacity: 0 }}
                   animate={{ y: '0%', opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
-                  className="font-condensed font-extrabold uppercase text-[clamp(4rem,8.4vw,7.4rem)] leading-[0.82] tracking-[0.02em] bg-clip-text text-transparent drop-shadow-[0_14px_38px_rgba(0,0,0,0.88)]"
+                  transition={{ duration: MOTION_DURATION.hero, delay: 0.1, ease: MOTION_EASE.editorial }}
+                  className="font-condensed font-extrabold uppercase text-[clamp(4rem,8.4vw,7.4rem)] leading-[0.82] tracking-[0.02em] bg-clip-text text-transparent drop-shadow-[0_10px_24px_rgba(0,0,0,0.78)]"
                   style={{
                     backgroundImage:
                       'linear-gradient(180deg, #FFFFFF 0%, #ECEAE4 48%, #9E9990 88%, #77736C 100%)',
@@ -500,9 +611,9 @@ export function EditorialHero() {
 
           {/* ── LEFT WING: Headline + Client-Focused Value Prop + Service Chips + Strong CTAs ── */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.65, delay: 0.34, ease: EASE }}
+            transition={{ duration: MOTION_DURATION.reveal, delay: 0.2, ease: MOTION_EASE.editorial }}
             className="lg:col-span-4 xl:col-span-4 lg:order-1 lg:self-center lg:pb-24 text-center lg:text-left relative z-30 flex flex-col items-center lg:items-start"
           >
             {/* Rotating availability status badge */}
@@ -521,15 +632,19 @@ export function EditorialHero() {
             </p>
 
             {/* Clickable service chips — compact single horizontal row */}
-            <div className="flex flex-wrap sm:flex-nowrap items-center justify-center lg:justify-start gap-1.5 mt-4 max-w-full">
+            <div className="flex flex-wrap sm:flex-nowrap lg:flex-wrap xl:flex-nowrap items-center justify-center lg:justify-start gap-1.5 mt-4 max-w-full">
               {SERVICE_CHIPS.map((chip) => (
-                <Link
+                <a
                   key={chip.label}
-                  to={chip.to}
+                  href={chip.to}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToHash(chip.to);
+                  }}
                   className="shrink-0 whitespace-nowrap px-2 py-1 text-[9.5px] tracking-[0.01em] font-mono text-ink/85 bg-white/[0.06] border border-white/[0.14] rounded-full hover:border-ember hover:text-ember transition-colors"
                 >
                   {chip.label}
-                </Link>
+                </a>
               ))}
             </div>
 
@@ -542,7 +657,10 @@ export function EditorialHero() {
                 className="group inline-flex items-center gap-2.5 px-5 py-3 bg-ember text-void font-body text-xs sm:text-sm font-semibold rounded-[2px] hover:bg-ink transition-colors whitespace-nowrap"
               >
                 <span>Book a free call</span>
-                <span aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform">
+                <span
+                  aria-hidden="true"
+                  className="group-hover:translate-x-0.5 transition-transform duration-200 ease-[var(--ease-editorial)] motion-reduce:transition-none motion-reduce:transform-none"
+                >
                   →
                 </span>
               </a>
@@ -558,10 +676,10 @@ export function EditorialHero() {
 
           {/* ── RIGHT WING: Clear Stats + Sector Proof + Latest Project Preview Card ── */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.65, delay: 0.38, ease: EASE }}
-            className="lg:col-span-4 xl:col-span-4 lg:order-3 lg:self-center lg:pb-24 text-center lg:text-left pb-20 relative z-30 flex flex-col items-center lg:items-end"
+            transition={{ duration: MOTION_DURATION.reveal, delay: 0.24, ease: MOTION_EASE.editorial }}
+            className="lg:col-span-4 xl:col-span-4 lg:order-3 lg:self-center lg:pb-24 text-center lg:text-left pb-4 relative z-30 flex flex-col items-center lg:items-end"
           >
             <div className="w-full max-w-[330px] space-y-5">
               {/* Clear 2x2 metrics ledger */}
@@ -592,6 +710,7 @@ export function EditorialHero() {
                 </p>
               </div>
 
+              {/* TODO: Decide which featured case study to show in the hero preview card (currently Urban Logic) */}
               {/* Clickable Latest Project preview card */}
               <Link
                 to="/project/urbanlogic-cms"
@@ -599,10 +718,13 @@ export function EditorialHero() {
               >
                 <div className="w-20 h-14 rounded overflow-hidden bg-surface shrink-0">
                   <img
-                    src="/images/theme/project-urban-logic.jpg"
+                    src="/images/theme/project-urban-logic.webp"
                     alt="Urban Logic NYC real estate SaaS"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    width={1344}
+                    height={756}
                     loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[400ms] ease-[var(--ease-editorial)] motion-reduce:transition-none motion-reduce:transform-none"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -623,19 +745,23 @@ export function EditorialHero() {
       </div>
 
       {/* ── FEATHERED BLACK GRADIENT OVERLAY + AUTO-SCROLLING TECH MARQUEE ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.85, delay: 0.5, ease: EASE }}
-        className="relative lg:absolute inset-x-0 bottom-0 z-30 pt-12 pb-5 px-5 sm:px-8 pointer-events-auto"
+      <div
+        className="relative lg:absolute inset-x-0 bottom-0 z-30 pt-8 lg:pt-12 pb-5 px-5 sm:px-8 pointer-events-auto"
         style={{
           background:
             'linear-gradient(to top, rgba(4,4,4,0.96) 0%, rgba(4,4,4,0.78) 44%, rgba(4,4,4,0.28) 78%, rgba(4,4,4,0) 100%)',
         }}
         aria-label="Platforms and tools I work with"
       >
-        <TechMarqueeStrip />
-      </motion.div>
+        {/* Fade only opacity (no parent y-transform fighting Safari's masked RAF track) */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: MOTION_DURATION.reveal, delay: 0.24, ease: MOTION_EASE.editorial }}
+        >
+          <TechMarqueeStrip />
+        </motion.div>
+      </div>
     </section>
   );
 }
