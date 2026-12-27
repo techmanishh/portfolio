@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-
-// Existing WhatsApp booking link (matches EditorialHero and HomePage CTAs)
-const BOOK_CALL_URL =
-  'https://wa.me/919768809635?text=Hi%20Manish%2C%20I%27d%20like%20to%20book%20a%20free%20call.';
+import { SITE_CONFIG } from '@/site.config';
 
 type ServiceId = 'saas' | 'ai' | 'api' | 'web' | 'integ' | 'cms' | 'cta';
 type GridSlot = 'a1' | 'a2' | 'b1' | 'b2' | 'b3' | 'c1' | 'c2';
@@ -727,7 +724,7 @@ export function ServicesBentoSection() {
                     key={tile.id}
                     id={tile.id}
                     data-slot={tile.slot}
-                    href={BOOK_CALL_URL}
+                    href={SITE_CONFIG.CALENDLY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`services-tile services-tile-cta services-tile-tall ${slotClass} scroll-mt-28 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--white)]`}

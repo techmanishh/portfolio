@@ -1,11 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { prefersReducedMotion } from '@/lib/motion';
-
-// Uses WhatsApp booking URL until a live Calendly link is configured
-const BOOK_CALL_URL =
-  'https://wa.me/919768809635?text=Hi%20Manish%2C%20I%27d%20like%20to%20book%20a%20free%20call.';
-const WHATSAPP_URL =
-  'https://wa.me/919768809635?text=Hi%20Manish%2C%20I%27d%20like%20to%20chat%20about%20my%20project.';
+import { SITE_CONFIG } from '@/site.config';
 
 type WorkStep = {
   number: string;
@@ -132,7 +127,7 @@ export function HowIWorkSection() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <a
-              href={BOOK_CALL_URL}
+              href={SITE_CONFIG.CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--orange)] text-void font-body text-sm font-semibold rounded-[2px] hover:bg-[var(--white)] transition-colors duration-200 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--orange)]"
@@ -147,7 +142,7 @@ export function HowIWorkSection() {
             </a>
 
             <a
-              href={WHATSAPP_URL}
+              href={SITE_CONFIG.WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-body text-sm text-[var(--gray-light)] hover:text-[var(--white)] border-b border-white/20 hover:border-[var(--orange)] pb-0.5 transition-colors duration-200 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--orange)]"

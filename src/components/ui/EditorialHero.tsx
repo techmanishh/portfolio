@@ -10,8 +10,7 @@ import {
 import { site } from '@/data/portfolio';
 import { MOTION_DURATION, MOTION_EASE, MOTION_SPRING } from '@/lib/motion';
 import { scrollToHash } from '@/lib/scroll';
-
-const CALL_URL = 'https://wa.me/919768809635?text=Hi%20Manish%2C%20I%27d%20like%20to%20book%20a%20free%20call.';
+import { SITE_CONFIG } from '@/site.config';
 
 const BADGE_MESSAGES = [
   'Taking new projects from January 2027',
@@ -651,7 +650,7 @@ export function EditorialHero() {
             {/* Two clear CTAs: Book a free call + All work */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mt-6">
               <a
-                href={CALL_URL}
+                href={SITE_CONFIG.CALENDLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2.5 px-5 py-3 bg-ember text-void font-body text-xs sm:text-sm font-semibold rounded-[2px] hover:bg-ink transition-colors whitespace-nowrap"
