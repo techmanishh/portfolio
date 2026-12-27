@@ -692,7 +692,7 @@ export function ServicesBentoSection() {
     <section
       ref={sectionRef}
       id="services"
-      className="services-section bg-[var(--black)] py-20 md:py-28 border-b border-white/[0.08]"
+      className="services-section bg-void py-20 md:py-28 border-b border-white/[0.08]"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Existing section header kept unchanged */}

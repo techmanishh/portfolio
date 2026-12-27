@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { FeaturedWorkCards } from '@/components/ui/FeaturedWorkCards';
 import { ServicesBentoSection } from '@/components/ui/ServicesBentoSection';
+import { HowIWorkSection } from '@/components/ui/HowIWorkSection';
+import { ResultsSection } from '@/components/ui/ResultsSection';
 import { DownloadResumeButton } from '@/components/ui/DownloadResumeButton';
 import { site, contactForm } from '@/data/portfolio';
 import { isEmailJsConfigured, sendContactEmail } from '@/lib/sendContactEmail';
@@ -11,59 +13,6 @@ import { isEmailJsConfigured, sendContactEmail } from '@/lib/sendContactEmail';
 const WHATSAPP_URL =
   'https://wa.me/919768809635?text=Hi%20Manish%2C%20I%27d%20like%20to%20book%20a%20free%20call.';
 const WHATSAPP_DISPLAY = '+91 97688 09635';
-
-const WORK_STEPS = [
-  {
-    num: '01',
-    title: 'Free 30-min call',
-    body: 'We talk through what you are building, who uses it, your target launch window, and whether I am the right engineer for the job.',
-  },
-  {
-    num: '02',
-    title: 'Scope & fixed quote',
-    body: 'You get a written plan covering deliverables, architecture, timeline, and a clear quote before a single line of code is written.',
-  },
-  {
-    num: '03',
-    title: 'Build in weekly updates',
-    body: 'Working demos ship every week so nothing hides until the end. I use AI tools like Claude and Cursor to speed up scaffolding, tests, and refactors, while reviewing architecture, security, and edge cases myself.',
-  },
-  {
-    num: '04',
-    title: 'Launch & support',
-    body: 'I handle hosting, SSL, domain setup, and production deployment, then hand over clean docs plus post-launch support so your site keeps running smoothly.',
-  },
-];
-
-const RESULTS = [
-  {
-    projectId: 'urbanlogic-cms',
-    stat: '48',
-    label: 'Audit items resolved',
-    detail:
-      'Security, bug, and performance hardening on Urban Logic (NYC SaaS), including eliminating an eval() RCE risk and securing Stripe & PandaDoc webhooks.',
-    linkText: 'Read Urban Logic case study',
-    variant: 'crimson' as const,
-  },
-  {
-    projectId: 'hanusan-pharmaceutical',
-    stat: '4.5/5',
-    label: 'Launch rating · sold out',
-    detail:
-      'Across 19 early customer reviews on Hanusan Pharmaceutical’s custom Shopify D2C store, with UPI, cards, wallets, and live order tracking.',
-    linkText: 'Read Hanusan case study',
-    variant: 'bone' as const,
-  },
-  {
-    projectId: 'iced-niti-aayog',
-    stat: '28+8',
-    label: 'States & UTs unified',
-    detail:
-      'Aggregating 23 government energy portals and multi-ministry climate data into one live dashboard built for NITI Aayog on NIC infrastructure.',
-    linkText: 'Read ICED case study',
-    variant: 'ember-dark' as const,
-  },
-];
 
 const HOME_FAQS = [
   {
@@ -308,133 +257,11 @@ export default function HomePage() {
       {/* 3. SERVICES */}
       <ServicesBentoSection />
 
-      {/* 4. HOW I WORK (4 clear steps + honest explanation of AI acceleration) */}
-      <section className="bg-charcoal py-20 md:py-28 border-b border-white/[0.08]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 md:mb-14">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember mb-3">
-                How I Work
-              </p>
-              <h2 className="font-headline font-semibold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ink">
-                Predictable steps, no guesswork.
-              </h2>
-            </div>
-          </div>
+      {/* 4. HOW I WORK */}
+      <HowIWorkSection />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 border-t border-white/[0.12] pt-10">
-            {WORK_STEPS.map((step) => (
-              <div key={step.num} className="space-y-4">
-                <span className="font-condensed font-extrabold text-5xl leading-none text-ember/90 block">
-                  {step.num}
-                </span>
-                <h3 className="font-headline font-semibold text-xl tracking-[-0.02em] text-ink">
-                  {step.title}
-                </h3>
-                <p className="font-body text-sm text-stone leading-relaxed">
-                  {step.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. VERIFIED RESULTS (real outcomes from shipped projects, zero invented quotes) */}
-      <section className="relative bg-void py-20 md:py-28 border-b border-white/[0.08] overflow-hidden">
-        <div className="absolute inset-0 ember-side-wash pointer-events-none" aria-hidden="true" />
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 md:mb-14">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember mb-3">
-                Verified Outcomes
-              </p>
-              <h2 className="font-headline font-semibold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ink">
-                Real results over vanity claims.
-              </h2>
-            </div>
-            <p className="font-mono text-xs text-stone">
-              100% of freelance clients via referral · 10+ freelance builds
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {RESULTS.map((item) => {
-              const cardClasses =
-                item.variant === 'crimson'
-                  ? 'ember-card-gradient text-ink border border-white/10'
-                  : item.variant === 'bone'
-                    ? 'bg-[#F4F2ED] text-void'
-                    : 'bg-void text-ink border border-white/15 relative overflow-hidden';
-
-              return (
-                <Link
-                  key={item.projectId}
-                  to={`/project/${item.projectId}`}
-                  className={`group rounded-2xl p-7 sm:p-8 min-h-[290px] flex flex-col justify-between gap-8 transition-transform duration-[260ms] ease-[var(--ease-editorial)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:transform-none ${cardClasses}`}
-                >
-                  {item.variant === 'ember-dark' && (
-                    <>
-                      <img
-                        src="/images/theme/light-trails-ember.webp"
-                        alt=""
-                        aria-hidden="true"
-                        width={864}
-                        height={1152}
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute inset-0 w-full h-full object-cover opacity-55"
-                      />
-                      <div
-                        className="absolute inset-0 bg-gradient-to-t from-void via-void/55 to-void/30"
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
-
-                  <div className="relative z-10">
-                    <p
-                      className={`font-headline font-semibold text-5xl lg:text-6xl tracking-[-0.04em] tabular-nums ${
-                        item.variant === 'bone' ? 'text-void' : 'text-ink'
-                      }`}
-                    >
-                      {item.stat}
-                    </p>
-                    <p
-                      className={`font-mono text-[11px] uppercase tracking-[0.1em] mt-2 ${
-                        item.variant === 'bone' ? 'text-void/70' : 'text-ink/80'
-                      }`}
-                    >
-                      {item.label}
-                    </p>
-                  </div>
-
-                  <div className="relative z-10 space-y-4">
-                    <p
-                      className={`font-body text-sm leading-relaxed ${
-                        item.variant === 'bone' ? 'text-void/80' : 'text-ink/85'
-                      }`}
-                    >
-                      {item.detail}
-                    </p>
-                    <span
-                      className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] ${
-                        item.variant === 'bone'
-                          ? 'text-void group-hover:text-ember'
-                          : 'text-ink group-hover:text-ember'
-                      } transition-colors`}
-                    >
-                      <span>{item.linkText}</span>
-                      <span aria-hidden="true">→</span>
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 5. RESULTS */}
+      <ResultsSection />
 
       {/* 6. ABOUT (short: photo, how I work with AI, what kinds of projects I want) */}
       <section className="bg-obsidian py-20 md:py-28 border-b border-white/[0.08]">
@@ -569,7 +396,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. FINAL CTA & CONTACT (Book a free call + WhatsApp + short form) */}
-      <section className="relative bg-charcoal pt-20 md:pt-28 overflow-hidden">
+      <section className="relative bg-obsidian pt-20 md:pt-28 overflow-hidden">
         <div
           className="absolute inset-0 ember-glow opacity-45 pointer-events-none"
           aria-hidden="true"
@@ -626,7 +453,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="lg:col-span-7 bg-obsidian/80 border border-white/[0.1] rounded-2xl p-6 sm:p-8 lg:p-9">
+          <div className="lg:col-span-7 bg-void/75 border border-white/[0.1] rounded-2xl p-6 sm:p-8 lg:p-9">
             <QuickContactForm />
           </div>
         </div>
