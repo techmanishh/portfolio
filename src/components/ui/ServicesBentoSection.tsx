@@ -1,71 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '@/site.config';
+import {
+  getHomeServiceTiles,
+  type HomeServiceTile as ServiceTile,
+  type HomeServiceTileId as ServiceId,
+} from '@/data/services';
 
-type ServiceId = 'saas' | 'ai' | 'api' | 'web' | 'integ' | 'cms' | 'cta';
-type GridSlot = 'a1' | 'a2' | 'b1' | 'b2' | 'b3' | 'c1' | 'c2';
-
-type ServiceTile = {
-  id: ServiceId;
-  slot: GridSlot;
-  size: 'tall' | 'short';
-  title: string;
-  text: string;
-  isCta?: boolean;
-};
-
-export const SERVICES: ServiceTile[] = [
-  {
-    id: 'saas',
-    slot: 'a1',
-    size: 'tall',
-    title: 'SaaS & MVPs',
-    text: 'Turn your idea into a working product with auth, roles, billing and dashboards.',
-  },
-  {
-    id: 'integ',
-    slot: 'a2',
-    size: 'tall',
-    title: 'Integrations & Payments',
-    text: 'Stripe, Razorpay, WhatsApp, e-signatures and email, connected cleanly and reliably.',
-  },
-  {
-    id: 'api',
-    slot: 'b1',
-    size: 'short',
-    title: 'Backend & APIs',
-    text: 'Fast, secure REST APIs on Laravel and Node.js, deployed on AWS with CI/CD.',
-  },
-  {
-    id: 'web',
-    slot: 'b2',
-    size: 'short',
-    title: 'Websites & E-commerce',
-    text: 'Shopify stores and custom WordPress sites that look sharp and sell.',
-  },
-  {
-    id: 'cms',
-    slot: 'b3',
-    size: 'short',
-    title: 'Admin CMS & Dashboards',
-    text: 'Admin panels and reporting dashboards that replace paper trails and manual follow-ups.',
-  },
-  {
-    id: 'cta',
-    slot: 'c1',
-    size: 'tall',
-    title: 'Not sure what you need?',
-    text: "Tell me the problem. We'll scope it together in a free 30-minute call.",
-    isCta: true,
-  },
-  {
-    id: 'ai',
-    slot: 'c2',
-    size: 'tall',
-    title: 'AI Automation',
-    text: 'Automate repetitive work with n8n workflows and Claude AI inside your product.',
-  },
-];
+export const SERVICES: ServiceTile[] = getHomeServiceTiles();
 
 function SaasVisual() {
   return (

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { getScrollBehavior, prefersReducedMotion } from '@/lib/motion';
+import reviewsData from '@/data/reviews.json';
 
 type ResultItem = {
   value: string;
@@ -47,63 +48,8 @@ export const RESULTS: ResultItem[] = [
   },
 ];
 
-// Paste verified client reviews here and set isPlaceholder: false to display in production.
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      'Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.',
-    name: 'Client name',
-    role: 'Role',
-    company: 'Company',
-    project: 'Urban Logic',
-    isPlaceholder: true,
-  },
-  {
-    quote:
-      'Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.',
-    name: 'Client name',
-    role: 'Role',
-    company: 'Company',
-    project: 'Rajhans Hub',
-    isPlaceholder: true,
-  },
-  {
-    quote:
-      'Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.',
-    name: 'Client name',
-    role: 'Role',
-    company: 'Company',
-    project: 'Shopify store',
-    isPlaceholder: true,
-  },
-  {
-    quote:
-      'Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.',
-    name: 'Client name',
-    role: 'Role',
-    company: 'Company',
-    project: 'API Optimization',
-    isPlaceholder: true,
-  },
-  {
-    quote:
-      'Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.',
-    name: 'Client name',
-    role: 'Role',
-    company: 'Company',
-    project: 'AI Automation',
-    isPlaceholder: true,
-  },
-  {
-    quote:
-      'Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.',
-    name: 'Client name',
-    role: 'Role',
-    company: 'Company',
-    project: 'Admin CMS',
-    isPlaceholder: true,
-  },
-];
+// Manage customer reviews in src/data/reviews.json (set isPlaceholder: false to show in production).
+export const TESTIMONIALS: Testimonial[] = (reviewsData as { reviews: Testimonial[] }).reviews ?? [];
 
 const TRACK_GAP_PX = 24;
 

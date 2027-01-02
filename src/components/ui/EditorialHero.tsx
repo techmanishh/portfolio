@@ -11,6 +11,7 @@ import { site } from '@/data/portfolio';
 import { MOTION_DURATION, MOTION_EASE, MOTION_SPRING } from '@/lib/motion';
 import { scrollToHash } from '@/lib/scroll';
 import { SITE_CONFIG } from '@/site.config';
+import { getHeroProject } from '@/data/projects';
 
 const BADGE_MESSAGES = [
   'Taking new projects from January 2027',
@@ -665,7 +666,7 @@ export function EditorialHero() {
               </a>
 
               <Link
-                to="/projects"
+                to="/work"
                 className="inline-flex items-center gap-2 px-5 py-3 border border-white/25 bg-void/50 text-ink font-body text-xs sm:text-sm font-medium rounded-[2px] hover:border-ember hover:text-ember transition-colors whitespace-nowrap"
               >
                 <span>All work</span>
@@ -709,35 +710,50 @@ export function EditorialHero() {
                 </p>
               </div>
 
-              {/* TODO: Decide which featured case study to show in the hero preview card (currently Urban Logic) */}
-              {/* Clickable Latest Project preview card */}
-              <Link
-                to="/project/urbanlogic-cms"
-                className="group flex items-center gap-3.5 p-2.5 bg-void/70 border border-white/[0.12] rounded-lg hover:border-ember/60 transition-colors text-left"
-              >
-                <div className="w-20 h-14 rounded overflow-hidden bg-surface shrink-0">
-                  <img
-                    src="/images/theme/project-urban-logic.webp"
-                    alt="Urban Logic NYC real estate SaaS"
-                    width={1344}
-                    height={756}
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[400ms] ease-[var(--ease-editorial)] motion-reduce:transition-none motion-reduce:transform-none"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-ember mb-0.5">
-                    Featured Case Study
-                  </p>
-                  <p className="font-headline text-sm font-medium text-ink truncate group-hover:text-ember transition-colors">
-                    Urban Logic · NYC SaaS
-                  </p>
-                  <p className="font-body text-[11px] text-ash">
-                    Laravel · React · Stripe →
-                  </p>
-                </div>
-              </Link>
+              {/* Clickable Featured Case Study preview card driven by projects.json */}
+              {(() => {
+                const heroProject = getHeroProject();
+                if (!heroProject) return null;
+                const heroLabel = heroProject.hero?.label || heroProject.title;
+                const heroStackList =
+                  heroProject.hero?.stack && heroProject.hero.stack.length > 0
+                    ? heroProject.hero.stack
+                    : (heroProject.stack ?? []).slice(0, 3);
+                const heroImage = heroProject.hero?.image || heroProject.card.image;
+                const heroAlt = heroProject.card.imageAlt || heroProject.title;
+
+                return (
+                  <Link
+                    to={`/work/${heroProject.slug}`}
+                    className="group flex items-center gap-3.5 p-2.5 bg-void/70 border border-white/[0.12] rounded-lg hover:border-ember/60 transition-colors text-left"
+                  >
+                    <div className="w-20 h-14 rounded overflow-hidden bg-surface shrink-0">
+                      <img
+                        src={heroImage}
+                        alt={heroAlt}
+                        width={1344}
+                        height={756}
+                        loading="eager"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[400ms] ease-[var(--ease-editorial)] motion-reduce:transition-none motion-reduce:transform-none"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-ember mb-0.5">
+                        Featured Case Study
+                      </p>
+                      <p className="font-headline text-sm font-medium text-ink truncate group-hover:text-ember transition-colors">
+                        {heroLabel}
+                      </p>
+                      {heroStackList.length > 0 && (
+                        <p className="font-body text-[11px] text-ash">
+                          {heroStackList.join(' · ')} →
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                );
+              })()}
             </div>
           </motion.div>
         </div>

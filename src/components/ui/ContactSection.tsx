@@ -1,14 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { prefersReducedMotion } from '@/lib/motion';
 import { SITE_CONFIG } from '@/site.config';
+import { getContactOptions } from '@/data/services';
 
-const PROJECT_OPTIONS = [
-  'SaaS or MVP',
-  'AI automation',
-  'Backend and APIs',
-  'Website or e-commerce',
-  'Not sure yet',
-] as const;
+const PROJECT_OPTIONS = getContactOptions();
 
 type FormErrors = {
   name?: string;
@@ -417,7 +412,7 @@ export function ContactSection() {
                       aria-live="assertive"
                       className="p-4 rounded-xl border border-[var(--orange)]/40 bg-[var(--orange)]/[0.07] font-body text-sm text-[var(--white)] leading-relaxed"
                     >
-                      Couldn&apos;t send your message right now. Your note is still above — reach
+                      Couldn&apos;t send your message right now. Your note is still above, so reach
                       out directly on{' '}
                       <a
                         href={SITE_CONFIG.WHATSAPP_URL}

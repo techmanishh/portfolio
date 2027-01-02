@@ -5,7 +5,7 @@ import { site } from '@/data/portfolio';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 
 const NAV = [
-  { label: 'Work', to: '/projects', match: (p: string) => p === '/projects' || p.startsWith('/project/') },
+  { label: 'Work', to: '/work', match: (p: string) => p === '/work' || p.startsWith('/work/') },
   { label: 'Services', to: '/services', match: (p: string) => p === '/services' || p.startsWith('/service/') },
   { label: 'Blog', to: '/blogs', match: (p: string) => p === '/blogs' || p.startsWith('/blog/') },
   { label: 'About', to: '/about', match: (p: string) => p === '/about' },
@@ -147,11 +147,11 @@ export function Navbar() {
           >
             <div className="flex flex-col border-t border-white/[0.08]">
               {[
-                { label: 'Home', to: '/' },
-                ...NAV.map(({ label, to }) => ({ label, to })),
-                { label: 'Contact', to: '/contact' },
+                { label: 'Home', to: '/', match: (p: string) => p === '/' },
+                ...NAV,
+                { label: 'Contact', to: '/contact', match: (p: string) => p === '/contact' },
               ].map((item, idx) => {
-                const isCurrent = pathname === item.to;
+                const isCurrent = item.match(pathname);
                 return (
                   <motion.div
                     key={item.to}

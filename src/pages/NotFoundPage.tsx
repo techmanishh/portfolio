@@ -31,7 +31,7 @@ export default function NotFoundPage() {
               Return home
             </Link>
             <Link
-              to="/projects"
+              to="/work"
               className="text-stone hover:text-ink border-b border-white/20 pb-1 transition-colors"
             >
               View work archive

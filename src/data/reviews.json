@@ -1,0 +1,52 @@
+{
+  "reviews": [
+    {
+      "quote": "Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "project": "Urban Logic",
+      "isPlaceholder": true
+    },
+    {
+      "quote": "Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "project": "Rajhans Hub",
+      "isPlaceholder": true
+    },
+    {
+      "quote": "Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "project": "Shopify store",
+      "isPlaceholder": true
+    },
+    {
+      "quote": "Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "project": "API Optimization",
+      "isPlaceholder": true
+    },
+    {
+      "quote": "Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "project": "AI Automation",
+      "isPlaceholder": true
+    },
+    {
+      "quote": "Client testimonial goes here. Two or three sentences about the project and what changed for the business afterward.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "project": "Admin CMS",
+      "isPlaceholder": true
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "page": {
+    "eyebrow": "SERVICES",
+    "heading": "What I can build for you.",
+    "intro": "From first idea to live product and beyond: web platforms, backends, automation, integrations and websites, built to be fast, secure and easy to run.",
+    "closingHeading": "Not sure which service you need?",
+    "closingText": "Tell me the problem and we'll work out the right solution together in a free 30-minute call."
+  },
+  "contactOptions": [
+    "SaaS or MVP",
+    "AI automation",
+    "Backend and APIs",
+    "Website or e-commerce",
+    "Not sure yet"
+  ],
+  "groups": [
+    {
+      "id": "product-saas",
+      "title": "Product & SaaS Engineering",
+      "tagline": "Turning ideas and manual processes into production-ready web platforms.",
+      "homeTile": "saas",
+      "contactOption": "SaaS or MVP",
+      "services": [
+        {
+          "id": "saas-mvp",
+          "title": "SaaS & MVP Development",
+          "description": "I help startups and businesses turn ideas into working SaaS products and MVPs, with authentication, roles, billing and dashboards built in.",
+          "proof": [
+            "urban-logic",
+            "rajhans-hub"
+          ],
+          "stack": [
+            "Laravel",
+            "React",
+            "Node.js"
+          ]
+        },
+        {
+          "id": "multi-tenant-platforms",
+          "title": "Multi-Tenant & Role-Based Platforms",
+          "description": "I build platforms that serve many teams or clients from one product, with role-based permissions for admins, staff and vendors.",
+          "proof": [
+            "enablr",
+            "rajhans-hub"
+          ],
+          "stack": [
+            "Laravel",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "id": "admin-cms",
+          "title": "Admin CMS & Back-Office Tools",
+          "description": "I build admin panels that replace paper trails, spreadsheets and manual follow-ups, with products, orders, staff and invoices in one place.",
+          "proof": [
+            "rajhans-hub",
+            "enablr"
+          ],
+          "stack": [
+            "Laravel",
+            "Livewire",
+            "Blade"
+          ]
+        },
+        {
+          "id": "b2b-ordering",
+          "title": "B2B Ordering & Invoicing Systems",
+          "description": "I build bulk-ordering platforms with GST invoicing, payment cycles and online payments for wholesalers and suppliers.",
+          "proof": [
+            "lakshmi-novelty-wholesale",
+            "rajhans-hub"
+          ],
+          "stack": [
+            "Laravel",
+            "MySQL",
+            "Razorpay"
+          ]
+        },
+        {
+          "id": "modernization",
+          "title": "Product Modernization & Migration",
+          "description": "I help move existing products to modern frameworks and databases, from refreshing the interface to migrating the backend and data.",
+          "proof": [
+            "urban-logic"
+          ],
+          "stack": []
+        }
+      ]
+    },
+    {
+      "id": "backend-cloud",
+      "title": "Backend, Cloud & Security",
+      "tagline": "Fast, secure backends that hold up under load.",
+      "homeTile": "api",
+      "contactOption": "Backend and APIs",
+      "services": [
+        {
+          "id": "api-development",
+          "title": "REST API Design & Development",
+          "description": "I design and build clean REST APIs in Laravel and Node.js that serve web apps and mobile apps from the same backend.",
+          "proof": [
+            "enablr",
+            "urban-logic"
+          ],
+          "stack": [
+            "Laravel",
+            "Node.js",
+            "Strapi"
+          ]
+        },
+        {
+          "id": "performance",
+          "title": "Performance Optimization",
+          "description": "I speed up slow backends and pages by tuning database queries and application architecture. On one US SaaS platform this cut API response times by 65%.",
+          "proof": [
+            "urban-logic",
+            "enablr"
+          ],
+          "stack": []
+        },
+        {
+          "id": "security",
+          "title": "Security & Data Protection",
+          "description": "I add end-to-end encryption, encrypted API communication and database-level protection for sensitive data such as personal information.",
+          "proof": [
+            "ciplamedflix",
+            "enablr"
+          ],
+          "stack": []
+        },
+        {
+          "id": "cloud-cicd",
+          "title": "Cloud Deployment & CI/CD",
+          "description": "I set up and manage environments on AWS and Heroku, with automated deployment pipelines and code-review checks.",
+          "proof": [
+            "ciplamedflix",
+            "urban-logic"
+          ],
+          "stack": [
+            "AWS EC2",
+            "AWS S3",
+            "AWS Lambda",
+            "AWS CodePipeline",
+            "Heroku",
+            "GitHub Actions"
+          ]
+        },
+        {
+          "id": "support",
+          "title": "Post-Launch Support & Maintenance",
+          "description": "I stay on after launch with 6 months of support, so bugs get fixed and everything keeps running smoothly.",
+          "proof": [],
+          "stack": []
+        }
+      ]
+    },
+    {
+      "id": "ai-automation",
+      "title": "AI & Automation",
+      "tagline": "Cutting manual work with AI and smart workflows.",
+      "homeTile": "ai",
+      "contactOption": "AI automation",
+      "services": [
+        {
+          "id": "ai-features",
+          "title": "AI Features in Your Product",
+          "description": "I add AI to new and existing products, such as Claude-powered workflows that automate routine tasks and cut manual effort.",
+          "proof": [
+            "urban-logic"
+          ],
+          "stack": [
+            "Claude AI"
+          ]
+        },
+        {
+          "id": "workflow-automation",
+          "title": "Workflow Automation",
+          "description": "I automate repetitive business processes with n8n and custom code, connecting your tools so work moves without manual steps.",
+          "proof": [
+            "social-media-automation"
+          ],
+          "stack": [
+            "n8n"
+          ]
+        },
+        {
+          "id": "desktop-automation",
+          "title": "Desktop & Process Automation",
+          "description": "I build desktop tools that read documents, calculate results and fill in portals for you, like ManakFlow for hallmarking centres.",
+          "proof": [
+            "manakflow"
+          ],
+          "stack": []
+        },
+        {
+          "id": "ai-accelerated-development",
+          "title": "AI-Accelerated Development",
+          "description": "I use AI-assisted development tools to build and ship faster, so your project reaches launch sooner.",
+          "proof": [
+            "urban-logic"
+          ],
+          "stack": [
+            "Claude Code",
+            "Cursor",
+            "Antigravity",
+            "Amp Code"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "integrations",
+      "title": "Integrations & Payments",
+      "tagline": "Connecting your product to the services your business runs on.",
+      "homeTile": "integ",
+      "contactOption": "Backend and APIs",
+      "services": [
+        {
+          "id": "payments",
+          "title": "Payment Integrations",
+          "description": "I integrate Stripe and Razorpay for online payments, with flows that fit how your customers pay.",
+          "proof": [
+            "urban-logic",
+            "lakshmi-novelty-wholesale",
+            "hanusan-pharmaceutical"
+          ],
+          "stack": [
+            "Stripe",
+            "Razorpay"
+          ]
+        },
+        {
+          "id": "esignatures",
+          "title": "E-Signatures & Documents",
+          "description": "I connect e-signature and document tools such as PandaDoc, so contracts and forms are signed and stored digitally.",
+          "proof": [
+            "urban-logic"
+          ],
+          "stack": [
+            "PandaDoc"
+          ]
+        },
+        {
+          "id": "email-messaging",
+          "title": "Email & Messaging",
+          "description": "I set up transactional email with SendGrid and AWS SES, and messaging workflows through WhatsApp and Instagram automation.",
+          "proof": [
+            "urban-logic",
+            "enablr",
+            "social-media-automation"
+          ],
+          "stack": [
+            "SendGrid",
+            "AWS SES",
+            "n8n"
+          ]
+        },
+        {
+          "id": "third-party-services",
+          "title": "Third-Party & Cloud Services",
+          "description": "I integrate cloud storage, serverless functions and third-party services such as background checks, shipping and marketplaces.",
+          "proof": [
+            "urban-logic",
+            "hanusan-pharmaceutical"
+          ],
+          "stack": [
+            "AWS S3",
+            "AWS Lambda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "websites-ecommerce",
+      "title": "Websites & E-commerce",
+      "tagline": "Sites that look sharp, load fast and sell.",
+      "homeTile": "web",
+      "contactOption": "Website or e-commerce",
+      "services": [
+        {
+          "id": "shopify",
+          "title": "Shopify Stores",
+          "description": "I build Shopify stores from scratch with payments, shipping, customer reviews and marketplace listings on Amazon and Flipkart.",
+          "proof": [
+            "hanusan-pharmaceutical"
+          ],
+          "stack": [
+            "Shopify",
+            "Razorpay"
+          ]
+        },
+        {
+          "id": "wordpress",
+          "title": "WordPress Websites",
+          "description": "I build custom WordPress websites with tailored themes and plugins, from small business sites to large, content-heavy ones.",
+          "proof": [
+            "energy-transition-platform"
+          ],
+          "stack": [
+            "WordPress",
+            "PHP"
+          ]
+        },
+        {
+          "id": "landing-pages",
+          "title": "Landing Pages",
+          "description": "I build modern, responsive landing pages in React and Tailwind CSS, often delivered within days.",
+          "proof": [
+            "ai-assisted-landing-pages"
+          ],
+          "stack": [
+            "React.js",
+            "Tailwind CSS"
+          ]
+        },
+        {
+          "id": "seo-ready",
+          "title": "SEO-Ready Builds",
+          "description": "I build sites with search in mind, from clean structure and fast load times to the on-page basics search engines look for.",
+          "proof": [],
+          "stack": []
+        }
+      ]
+    },
+    {
+      "id": "data-dashboards",
+      "title": "Data Dashboards & Visualization",
+      "tagline": "Turning complex data into clear, interactive views.",
+      "homeTile": "cms",
+      "contactOption": "SaaS or MVP",
+      "services": [
+        {
+          "id": "charts-maps",
+          "title": "Interactive Charts & Maps",
+          "description": "I build interactive charts, graphs and maps that make large energy, climate and business datasets easy to explore.",
+          "proof": [
+            "iced-niti",
+            "energy-transition-platform"
+          ],
+          "stack": [
+            "Echarts",
+            "Highcharts",
+            "Amcharts",
+            "LeafletJS"
+          ]
+        },
+        {
+          "id": "filters-data",
+          "title": "Advanced Filters & Data Handling",
+          "description": "I turn Excel and JSON data into fast dashboards with custom filters, so users can slice the data the way they need.",
+          "proof": [
+            "energy-transition-platform"
+          ],
+          "stack": []
+        },
+        {
+          "id": "reporting",
+          "title": "Reporting & Analytics Dashboards",
+          "description": "I build reporting and analytics dashboards with high-performance report generation across multiple data sources.",
+          "proof": [
+            "ciplamedflix",
+            "enablr"
+          ],
+          "stack": []
+        }
+      ]
+    }
+  ],
+  "homeTiles": [
+    {
+      "id": "saas",
+      "slot": "a1",
+      "size": "tall",
+      "title": "SaaS & MVPs",
+      "text": "Turn your idea into a working product with auth, roles, billing and dashboards."
+    },
+    {
+      "id": "integ",
+      "slot": "a2",
+      "size": "tall",
+      "title": "Integrations & Payments",
+      "text": "Stripe, Razorpay, WhatsApp, e-signatures and email, connected cleanly and reliably."
+    },
+    {
+      "id": "api",
+      "slot": "b1",
+      "size": "short",
+      "title": "Backend & APIs",
+      "text": "Fast, secure REST APIs on Laravel and Node.js, deployed on AWS with CI/CD."
+    },
+    {
+      "id": "web",
+      "slot": "b2",
+      "size": "short",
+      "title": "Websites & E-commerce",
+      "text": "Shopify stores and custom WordPress sites that look sharp and sell."
+    },
+    {
+      "id": "cms",
+      "slot": "b3",
+      "size": "short",
+      "title": "Admin CMS & Dashboards",
+      "text": "Admin panels and reporting dashboards that replace paper trails and manual follow-ups."
+    },
+    {
+      "id": "cta",
+      "slot": "c1",
+      "size": "tall",
+      "title": "Not sure what you need?",
+      "text": "Tell me the problem. We'll scope it together in a free 30-minute call.",
+      "isCta": true
+    },
+    {
+      "id": "ai",
+      "slot": "c2",
+      "size": "tall",
+      "title": "AI Automation",
+      "text": "Automate repetitive work with n8n workflows and Claude AI inside your product."
+    }
+  ]
+}

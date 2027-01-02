@@ -9,7 +9,7 @@ import type { Blog, Faq, Project, Service, Testimonial, TimelineItem, HomeServic
 import home from './content/home.json';
 import projectsData from './content/projects.json';
 import servicesData from './content/services.json';
-import blogData from './content/blog.json';
+import blogData from './blogs.json';
 import legalData from './content/legal.json';
 
 export type CertificationItem = {

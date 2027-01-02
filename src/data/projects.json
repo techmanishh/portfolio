@@ -1,0 +1,579 @@
+{
+  "settings": {
+    "heroProject": "urban-logic",
+    "homeFeatured": [
+      "urban-logic",
+      "manakflow",
+      "lakshmi-novelty-wholesale",
+      "rajhans-hub"
+    ],
+    "categories": [
+      "SaaS",
+      "Automation",
+      "B2B",
+      "Platform",
+      "E-commerce",
+      "Websites"
+    ],
+    "statusLabels": {
+      "live": "Live",
+      "completed": "Completed",
+      "launching-soon": "Launching soon",
+      "in-progress": "In progress"
+    }
+  },
+  "projects": [
+    {
+      "published": true,
+      "slug": "urban-logic",
+      "status": "completed",
+      "title": "Urban Logic",
+      "category": "SaaS",
+      "year": "2023 to 2026",
+      "role": "Backend and full-stack engineer",
+      "industry": "US real estate",
+      "card": {
+        "headline": "Property management, powered by AI",
+        "summary": "65% faster APIs and 40% better process efficiency for a US real estate platform.",
+        "image": "/images/work/urban-logic.webp",
+        "imageAlt": "Urban Logic real estate management platform",
+        "theme": "dark"
+      },
+      "hero": {
+        "label": "Urban Logic · NYC SaaS",
+        "stack": [
+          "Laravel",
+          "React",
+          "Stripe"
+        ],
+        "image": "/images/theme/project-urban-logic.webp"
+      },
+      "overview": "An AI-powered real estate management SaaS for the US market, built for scale and high performance, with a headless backend serving a React frontend.",
+      "problem": "Day-to-day real estate management involved a lot of manual operational effort.",
+      "solution": [
+        "Built the headless backend and the RESTful APIs that serve the React frontend, from the first version onward.",
+        "Added custom form validation and workflow automation, improving process efficiency by 40%.",
+        "Cut API response times by 65% through database query and application-architecture optimization.",
+        "Embedded Claude AI into platform workflows to automate key real estate management tasks.",
+        "Integrated AWS S3 and Lambda, Stripe payments, PandaDoc e-signatures, OneAPP financial background checks and SendGrid email.",
+        "Moved development to a fully cloud-based workflow with Amp Code and GitHub, using Claude Code with skills for roughly 10X faster development and GitHub Actions for AI-driven code review.",
+        "Contributed to the team's migration from Laravel to Phoenix and from MySQL to PostgreSQL, and modernized the UI with shadcn."
+      ],
+      "results": [
+        {
+          "value": "65%",
+          "label": "faster API response times"
+        },
+        {
+          "value": "40%",
+          "label": "better process efficiency"
+        }
+      ],
+      "stack": [
+        "Phoenix",
+        "Laravel",
+        "React",
+        "shadcn",
+        "PostgreSQL",
+        "MySQL",
+        "AWS S3",
+        "AWS Lambda",
+        "Stripe",
+        "PandaDoc",
+        "OneAPP",
+        "SendGrid",
+        "Heroku",
+        "GitHub Actions",
+        "Amp Code",
+        "Claude Code",
+        "Claude AI"
+      ],
+      "links": {
+        "live": null,
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "published": true,
+      "slug": "manakflow",
+      "status": "live",
+      "title": "ManakFlow",
+      "category": "Automation",
+      "year": "",
+      "role": "Designer and developer",
+      "industry": "BIS hallmarking",
+      "card": {
+        "headline": "Delivery vouchers on autopilot",
+        "summary": "A desktop app that reads Fire Assay reports and fills Manak portal vouchers. Only the CAPTCHA is manual.",
+        "image": "/images/work/manakflow.webp",
+        "imageAlt": "ManakFlow desktop app for hallmarking centres",
+        "theme": "dark"
+      },
+      "overview": "A desktop app for BIS hallmarking centres that reads Fire Assay reports, works out the final weight returned and the sample scrap, and fills in the Manak portal delivery vouchers. It runs on Windows and Mac.",
+      "problem": "Hallmarking centres had to enter assay results into the Manak portal by hand.",
+      "solution": [
+        "Reads Fire Assay reports automatically.",
+        "Calculates the final weight returned and the sample scrap.",
+        "Fills in the Manak portal delivery vouchers for the operator.",
+        "Leaves only the CAPTCHA to be solved manually.",
+        "Runs as a desktop app on Windows and Mac, offered as a subscription with a free trial."
+      ],
+      "results": [],
+      "stack": [],
+      "links": {
+        "live": "https://manakflow.upliftazency.in/",
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "published": true,
+      "slug": "lakshmi-novelty-wholesale",
+      "status": "launching-soon",
+      "title": "Lakshmi Novelty Wholesale",
+      "category": "B2B",
+      "year": "",
+      "role": "Full-stack developer",
+      "industry": "Stationery wholesale",
+      "card": {
+        "headline": "Bulk ordering for schools and businesses",
+        "summary": "GST invoicing, Razorpay payments and 15-day or monthly payment cycles for a stationery wholesaler.",
+        "image": "/images/work/lakshmi-novelty-wholesale.webp",
+        "imageAlt": "Lakshmi Novelty Wholesale ordering platform",
+        "theme": "dark"
+      },
+      "overview": "An ordering platform for a stationery shop that sells in bulk to corporates, industries, schools and institutes, built with GST invoicing and payments on 15-day or monthly cycles.",
+      "problem": "",
+      "solution": [
+        "Bulk ordering for corporate, industrial, school and institute customers.",
+        "GST-ready invoicing.",
+        "Payment cycles of 15 days or monthly, matched to how these customers pay.",
+        "Online payments with Razorpay.",
+        "Designed around the shop's own delivery staff, who handle deliveries."
+      ],
+      "results": [],
+      "stack": [
+        "Laravel",
+        "MySQL",
+        "Razorpay"
+      ],
+      "links": {
+        "live": null,
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "published": true,
+      "slug": "rajhans-hub",
+      "status": "completed",
+      "title": "Rajhans Hub",
+      "category": "Platform",
+      "year": "",
+      "role": "Solo developer, end to end",
+      "industry": "Wholesale stationery",
+      "card": {
+        "headline": "From paper orders to one platform",
+        "summary": "My first SaaS, built solo to replace phone-gallery orders with an in-stock ordering link and an admin CMS.",
+        "image": "/images/work/rajhans-hub.webp",
+        "imageAlt": "Rajhans Hub wholesale ordering platform",
+        "theme": "light"
+      },
+      "overview": "A full-stack wholesale stationery ordering platform, built end to end and solo to replace a manual, paper-based process. It was my first SaaS.",
+      "problem": "The owner visited each vendor's shop to take orders from a phone gallery, called to confirm stock, and then returned to deliver.",
+      "solution": [
+        "An admin CMS to manage categories, products, vendors, staff and role-based permissions.",
+        "A vendor-facing ordering link that only shows in-stock items, removing the back-and-forth availability calls.",
+        "Orders flow to the owner, who generates invoices and fulfills them.",
+        "Covers the complete cart-to-delivery lifecycle.",
+        "A mobile app is planned as the next phase."
+      ],
+      "results": [
+        {
+          "value": "50+",
+          "label": "categories managed"
+        },
+        {
+          "value": "150+",
+          "label": "products"
+        },
+        {
+          "value": "20+",
+          "label": "vendors"
+        }
+      ],
+      "stack": [
+        "Laravel",
+        "Blade",
+        "MySQL"
+      ],
+      "links": {
+        "live": null,
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "published": true,
+      "slug": "hanusan-pharmaceutical",
+      "status": "completed",
+      "title": "Hanusan Pharmaceutical",
+      "category": "E-commerce",
+      "year": "",
+      "role": "Solo developer, end to end",
+      "industry": "Pharmaceutical",
+      "card": {
+        "headline": "From zero to 60+ orders in 2 months",
+        "summary": "A full Shopify store built from scratch, with Razorpay payments, Delhivery shipping and Amazon and Flipkart listings.",
+        "image": "/images/theme/project-hanusan.webp",
+        "imageAlt": "Hanusan Pharmaceutical Shopify store",
+        "theme": "dark"
+      },
+      "overview": "A full-scale Shopify e-commerce store built from scratch and launched for a pharmaceutical client.",
+      "problem": "",
+      "solution": [
+        "Built and launched the Shopify store independently, from scratch.",
+        "Integrated Razorpay for payments and Delhivery for delivery.",
+        "Added a customer review system.",
+        "Expanded reach by listing the products on Amazon and Flipkart."
+      ],
+      "results": [
+        {
+          "value": "60+",
+          "label": "orders in the first 2 months, across 2 products"
+        }
+      ],
+      "stack": [
+        "Shopify",
+        "Razorpay",
+        "Delhivery",
+        "Amazon",
+        "Flipkart"
+      ],
+      "links": {
+        "live": null,
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "published": true,
+      "slug": "social-media-automation",
+      "status": "in-progress",
+      "title": "Unified Social Media Automation",
+      "category": "Automation",
+      "year": "",
+      "role": "Designer and developer",
+      "industry": "",
+      "card": {
+        "headline": "Write once, publish everywhere",
+        "summary": "An n8n workflow that publishes one piece of content to Instagram, WhatsApp, Twitter, Facebook and more.",
+        "image": "/images/theme/light-trails-ember.webp",
+        "imageAlt": "Social media automation workflow built with n8n",
+        "theme": "dark"
+      },
+      "overview": "A single-platform content publishing tool built with n8n workflow automation. Enter captions, hashtags, location and images once, and publish them across Instagram, WhatsApp, Twitter, Facebook and more at the same time.",
+      "problem": "",
+      "solution": [
+        "Content is entered once: captions, hashtags, location and images.",
+        "Workflows publish to Instagram, WhatsApp, Twitter, Facebook and more at the same time."
+      ],
+      "results": [],
+      "stack": [
+        "n8n"
+      ],
+      "links": {
+        "live": null,
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "published": true,
+      "slug": "ai-assisted-landing-pages",
+      "status": "completed",
+      "title": "AI-Assisted Landing Pages",
+      "category": "Websites",
+      "year": "",
+      "role": "Solo developer",
+      "industry": "",
+      "card": {
+        "headline": "Production-ready landing pages in days",
+        "summary": "Modern, responsive React landing pages for different businesses, built quickly with AI-assisted development.",
+        "image": "/images/theme/pillar-amber-glass.webp",
+        "imageAlt": "Responsive landing pages built with React and Tailwind CSS",
+        "theme": "dark"
+      },
+      "overview": "Multiple modern, responsive landing pages for different businesses, built with React.js and Tailwind CSS using AI-assisted development.",
+      "problem": "",
+      "solution": [
+        "Built multiple responsive landing pages with React.js and Tailwind CSS.",
+        "Used AI-assisted development to deliver production-ready pages within days."
+      ],
+      "results": [],
+      "stack": [
+        "React.js",
+        "Tailwind CSS"
+      ],
+      "links": {
+        "live": null,
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "published": true,
+      "slug": "enablr",
+      "status": "live",
+      "title": "Enablr",
+      "category": "Platform",
+      "year": "2025 to Present",
+      "role": "Software engineer, product enhancement",
+      "industry": "Pharma, real estate and insurance",
+      "card": {
+        "headline": "E-detailing, built for many teams",
+        "summary": "A multi-tenant CMS and backend powering e-detailing presentations, analytics and a mobile app.",
+        "image": "/images/theme/project-logistics.webp",
+        "imageAlt": "Enablr multi-tenant e-detailing CMS",
+        "theme": "dark"
+      },
+      "overview": "A multi-tenant CMS and backend for e-detailing presentations, content management and analytics, serving pharma, real estate and insurance clients, with APIs that also power a mobile app.",
+      "problem": "",
+      "solution": [
+        "Enhanced the live multi-tenant product by adding new features and improvements.",
+        "Contributed to the user analytics, club activity management and e-detailing support modules.",
+        "Developed and optimized RESTful APIs for the web CMS and the mobile app.",
+        "Implemented encrypted API communication to strengthen application security.",
+        "Integrated AWS S3, SES and analytics services.",
+        "Optimized backend APIs and database queries to cut page load times.",
+        "Used Antigravity and Cursor to speed up development and refactoring."
+      ],
+      "results": [
+        {
+          "value": "30%",
+          "label": "better sales-team efficiency"
+        },
+        {
+          "value": "20%",
+          "label": "less downtime"
+        },
+        {
+          "value": "40%",
+          "label": "faster page loads"
+        }
+      ],
+      "stack": [
+        "Laravel",
+        "Livewire",
+        "PostgreSQL",
+        "AWS EC2",
+        "AWS S3",
+        "AWS SES",
+        "Antigravity",
+        "Cursor"
+      ],
+      "links": {
+        "live": null,
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "published": true,
+      "slug": "ciplamedflix",
+      "status": "completed",
+      "title": "Ciplamedflix",
+      "category": "Platform",
+      "year": "2026",
+      "role": "Software engineer",
+      "industry": "Pharmaceutical",
+      "card": {
+        "headline": "Secure content for a pharma platform",
+        "summary": "End-to-end encryption, PII protection at the database level and automated deployments.",
+        "image": "/images/theme/metallic-ring-ember.webp",
+        "imageAlt": "Ciplamedflix secure content platform",
+        "theme": "dark"
+      },
+      "overview": "A secure content platform for a pharmaceutical client, with a Strapi (Node.js) backend, a React frontend and a Laravel reporting CMS.",
+      "problem": "",
+      "solution": [
+        "Implemented end-to-end encryption and decryption to secure frontend-backend communication.",
+        "Encrypted PII at the database level to protect sensitive user data.",
+        "Configured the AWS EC2 environment and set up CI/CD with CodePipeline for automated deployments across environments.",
+        "Contributed to the Laravel CMS by integrating data across multiple databases.",
+        "Built high-performance report generation and a reporting and analytics dashboard.",
+        "Used Cursor to speed up development and refactoring."
+      ],
+      "results": [],
+      "stack": [
+        "Strapi",
+        "Node.js",
+        "React",
+        "Laravel",
+        "MySQL",
+        "AWS EC2",
+        "AWS CodePipeline",
+        "Cursor"
+      ],
+      "links": {
+        "live": null,
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "published": true,
+      "slug": "iced-niti",
+      "status": "live",
+      "title": "ICED | NITI Aayog",
+      "category": "Platform",
+      "year": "2024 to 2025",
+      "role": "Software engineer",
+      "industry": "Government, climate and energy",
+      "card": {
+        "headline": "India's climate and energy data, made visual",
+        "summary": "A public NITI Aayog platform with interactive charts and maps for climate and power sector data.",
+        "image": "/images/theme/project-iced-data.webp",
+        "imageAlt": "ICED India Climate and Energy Dashboard",
+        "theme": "dark"
+      },
+      "overview": "India's Climate and Energy Dashboard, a public platform for NITI Aayog and Vasudha Foundation to visualize and analyze the country's climate and power sector data.",
+      "problem": "",
+      "solution": [
+        "Built section pages in Angular with a responsive, intuitive UI.",
+        "Developed interactive charts and maps with Echarts, Highcharts and Leaflet.",
+        "Worked with a data pipeline where research experts curate official data into Excel files and Python scripts load it into MongoDB, with CRON jobs keeping it up to date.",
+        "Integrated RESTful APIs for data retrieval and user authentication.",
+        "Designed standalone Node.js APIs for authentication workflows, with developer-friendly documentation.",
+        "Optimized website load time for a faster, smoother experience."
+      ],
+      "results": [],
+      "stack": [
+        "Angular",
+        "Node.js",
+        "MongoDB",
+        "Python",
+        "Echarts",
+        "Highcharts",
+        "Amcharts",
+        "LeafletJS",
+        "Figma",
+        "GitHub"
+      ],
+      "links": {
+        "live": "https://iced.niti.gov.in/",
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "published": true,
+      "slug": "energy-transition-platform",
+      "status": "live",
+      "title": "Energy Transition Platform",
+      "category": "Websites",
+      "year": "2021 to 2023",
+      "role": "Software engineer",
+      "industry": "Government, energy",
+      "card": {
+        "headline": "Energy data for every Indian state",
+        "summary": "Interactive charts, maps and filters on a WordPress platform, with load times cut by 30%.",
+        "image": "/images/theme/project-energy-transition.webp",
+        "imageAlt": "Energy Transition Platform dashboard",
+        "theme": "dark"
+      },
+      "overview": "A public platform presenting energy-transition data for all Indian states, with interactive charts, graphs and dynamic maps driven by Excel and nested JSON data.",
+      "problem": "",
+      "solution": [
+        "Enhanced an existing WordPress platform with new interactive features.",
+        "Built complex interactive charts and graphs for all Indian states.",
+        "Implemented custom advanced filters to improve the user experience.",
+        "Optimized the WordPress backend, JavaScript code and JSON data handling, reducing load times by 30%."
+      ],
+      "results": [
+        {
+          "value": "30%",
+          "label": "faster load times"
+        }
+      ],
+      "stack": [
+        "WordPress",
+        "PHP",
+        "JavaScript",
+        "JSON"
+      ],
+      "links": {
+        "live": "https://energytransitionplatform.org/",
+        "caseStudy": null
+      },
+      "gallery": [],
+      "testimonial": null,
+      "seo": {
+        "title": "",
+        "description": "",
+        "ogImage": ""
+      }
+    }
+  ]
+}

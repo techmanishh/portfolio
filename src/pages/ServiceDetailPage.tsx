@@ -163,7 +163,7 @@ export default function ServiceDetailPage() {
                 {relatedProjects.map((proj) => (
                   <Link
                     key={proj.id}
-                    to={`/project/${proj.id}`}
+                    to="/work"
                     className="group block"
                   >
                     <div className="relative aspect-[16/10] bg-surface overflow-hidden mb-4">

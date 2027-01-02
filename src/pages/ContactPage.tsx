@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { site, contactForm } from '@/data/portfolio';
 import { isEmailJsConfigured, sendContactEmail } from '@/lib/sendContactEmail';
+import { SITE_CONFIG } from '@/site.config';
 
 type FieldErrors = {
   name?: string;
@@ -43,7 +44,7 @@ export default function ContactPage() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(site.contact.email);
+      await navigator.clipboard.writeText(SITE_CONFIG.EMAIL);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
@@ -75,10 +76,10 @@ export default function ContactPage() {
           email: email.trim(),
           phone: phone.trim(),
           message: message.trim(),
-          toEmail: site.contact.email,
+          toEmail: SITE_CONFIG.EMAIL,
         });
       } else {
-        const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(
+        const mailto = `mailto:${SITE_CONFIG.EMAIL}?subject=${encodeURIComponent(
           `Project inquiry from ${name.trim()}`,
         )}&body=${encodeURIComponent(
           `${message.trim()}\n\n---\nFrom: ${name.trim()}\nEmail: ${email.trim()}${
@@ -115,110 +116,126 @@ export default function ContactPage() {
         <link rel="canonical" href="https://techmanish.com/contact" />
       </Helmet>
 
-      <section className="relative bg-void pt-32 md:pt-40 pb-24 md:pb-32 overflow-hidden">
-        <div
-          className="absolute -top-24 left-[-10%] w-[52vw] max-w-[680px] h-[52vw] max-h-[580px] ember-glow opacity-55 pointer-events-none"
-          aria-hidden="true"
-        />
+      <section className="relative bg-void pt-28 md:pt-36 pb-20 md:pb-28 overflow-hidden">
+        <div aria-hidden="true" className="contact-bg-glow pointer-events-none" />
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="max-w-3xl mb-16 md:mb-24">
-            <h1 className="font-headline font-semibold text-[clamp(2.75rem,6.5vw,5.5rem)] leading-[0.95] tracking-[-0.04em] text-ink mb-6">
-              Let&apos;s talk about your{' '}
-              <span className="font-editorial-italic text-ember-gradient">
-                next build.
+          {/* Unified minimal header matching /work, /services, /blogs, /about */}
+          <header className="max-w-3xl mb-14 md:mb-16">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] mb-4"
+            >
+              <Link
+                to="/"
+                className="text-[var(--gray-light)] hover:text-[var(--white)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--orange)] rounded-[2px]"
+              >
+                Home
+              </Link>
+              <span aria-hidden="true" className="text-[var(--gray)]">
+                /
               </span>
-            </h1>
-            <p className="font-body text-base md:text-lg text-stone leading-relaxed max-w-[54ch]">
-              {site.contact.intro}
-            </p>
-          </div>
+              <span aria-current="page" className="text-[var(--orange)]">
+                Contact
+              </span>
+            </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
-            {/* Left: Direct channels & expectations */}
-            <div className="lg:col-span-5 space-y-12">
-              <div className="space-y-2 border-b border-white/[0.08] pb-8">
-                <p className="text-xs font-body text-ash">Direct Email</p>
-                <div className="flex flex-wrap items-center gap-4">
-                  <a
-                    href={`mailto:${site.contact.email}`}
-                    className="font-headline text-xl sm:text-2xl text-ink hover:text-ember transition-colors break-all"
-                  >
-                    {site.contact.email}
-                  </a>
+            <h1 className="font-headline font-semibold text-4xl sm:text-5xl lg:text-[4rem] leading-[1.02] tracking-[-0.035em] text-[var(--white)] mb-5">
+              Let&apos;s talk about your next build.
+            </h1>
+            <p className="font-body text-base sm:text-lg text-[var(--gray-light)] leading-[1.6] max-w-[54ch]">
+              Share a few details and I&apos;ll reply within {SITE_CONFIG.RESPONSE_TIME}.
+            </p>
+          </header>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left: Direct hairline contact rows */}
+            <div className="lg:col-span-5 space-y-10">
+              <div className="border-t border-[var(--gray-dark)]">
+                <a
+                  href={SITE_CONFIG.CALENDLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-row flex items-center justify-between gap-4 py-5 border-b border-[var(--gray-dark)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--orange)] rounded-[2px]"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5 min-w-0">
+                    <span className="contact-row-label font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--gray)] sm:w-20 shrink-0">
+                      Schedule
+                    </span>
+                    <span className="font-body text-[16px] font-medium text-[var(--white)]">
+                      Book a free call
+                    </span>
+                  </div>
+                  <span aria-hidden="true" className="contact-row-arrow text-[var(--white)] text-lg">
+                    →
+                  </span>
+                </a>
+
+                <a
+                  href={SITE_CONFIG.WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-row flex items-center justify-between gap-4 py-5 border-b border-[var(--gray-dark)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--orange)] rounded-[2px]"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5 min-w-0">
+                    <span className="contact-row-label font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--gray)] sm:w-20 shrink-0">
+                      WhatsApp
+                    </span>
+                    <span className="font-body text-[16px] font-medium text-[var(--white)] tabular-nums">
+                      {site.contact.phone}
+                    </span>
+                  </div>
+                  <span aria-hidden="true" className="contact-row-arrow text-[var(--white)] text-lg">
+                    →
+                  </span>
+                </a>
+
+                <div className="flex items-center justify-between gap-4 py-5 border-b border-[var(--gray-dark)]">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5 min-w-0">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--gray)] sm:w-20 shrink-0">
+                      Email
+                    </span>
+                    <a
+                      href={`mailto:${SITE_CONFIG.EMAIL}`}
+                      className="font-body text-[16px] font-medium text-[var(--white)] hover:text-[var(--orange)] transition-colors break-all"
+                    >
+                      {SITE_CONFIG.EMAIL}
+                    </a>
+                  </div>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="text-xs font-mono text-stone border border-white/15 px-2.5 py-1 rounded-[2px] hover:border-ember hover:text-ember transition-colors cursor-pointer"
+                    className="text-[10px] font-mono uppercase tracking-[0.08em] text-[var(--gray-light)] border border-[var(--gray-dark)] px-2.5 py-1 rounded-full hover:border-[var(--orange)] hover:text-[var(--white)] transition-colors cursor-pointer shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--orange)]"
                   >
                     {copied ? 'Copied' : 'Copy'}
                   </button>
                 </div>
               </div>
 
-              <dl className="space-y-5 text-sm font-body">
-                <div>
-                  <dt className="text-xs text-ash mb-1">Phone &amp; WhatsApp</dt>
-                  <dd>
-                    <a
-                      href={`tel:${site.contact.phone.replace(/[^0-9+]/g, '')}`}
-                      className="text-ink hover:text-ember transition-colors tabular-nums"
-                    >
-                      {site.contact.phone}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-ash mb-1">Location &amp; Time Zone</dt>
-                  <dd className="text-stone">
-                    {site.contact.address} · IST (UTC+5:30)
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-ash mb-2">Profiles</dt>
-                  <dd className="flex flex-wrap gap-5 text-stone">
-                    {site.social?.github && (
-                      <a
-                        href={site.social.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-ember transition-colors"
-                      >
-                        GitHub ↗
-                      </a>
-                    )}
-                    {site.social?.linkedin && (
-                      <a
-                        href={site.social.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-ember transition-colors"
-                      >
-                        LinkedIn ↗
-                      </a>
-                    )}
-                    <a
-                      href="https://wa.me/919768809635"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-ember transition-colors"
-                    >
-                      WhatsApp ↗
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="pt-6 border-t border-white/[0.08] space-y-3">
-                <p className="font-headline text-base text-ink">What helps me reply faster</p>
-                <ul className="space-y-2 text-sm font-body text-stone">
-                  <li className="flex gap-2.5 items-start"><span className="mt-2 w-1 h-1 rounded-full bg-ember shrink-0" aria-hidden="true" /><span>What you are building or improving</span></li>
-                  <li className="flex gap-2.5 items-start"><span className="mt-2 w-1 h-1 rounded-full bg-ember shrink-0" aria-hidden="true" /><span>Rough timeline and whether design/backend already exist</span></li>
-                  <li className="flex gap-2.5 items-start"><span className="mt-2 w-1 h-1 rounded-full bg-ember shrink-0" aria-hidden="true" /><span>Any constraints, integrations, or target launch date</span></li>
+              <div className="space-y-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--gray)]">
+                  What helps me reply faster
+                </p>
+                <ul className="space-y-2.5 text-sm font-body text-[var(--gray-light)]">
+                  <li className="flex gap-3 items-start">
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--orange)] shrink-0" aria-hidden="true" />
+                    <span>What you are building or improving</span>
+                  </li>
+                  <li className="flex gap-3 items-start">
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--orange)] shrink-0" aria-hidden="true" />
+                    <span>Rough timeline and whether design or backend already exist</span>
+                  </li>
+                  <li className="flex gap-3 items-start">
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--orange)] shrink-0" aria-hidden="true" />
+                    <span>Any key integrations or target launch date</span>
+                  </li>
                 </ul>
-                <p className="pt-3 text-xs text-ash">
-                  Looking for quick answers on engagement process?{' '}
-                  <Link to="/services#faq" className="text-stone underline hover:text-ember">
+                <p className="pt-2 text-xs font-body text-[var(--gray)]">
+                  Looking for quick answers first?{' '}
+                  <Link
+                    to="/#faq"
+                    className="text-[var(--gray-light)] underline underline-offset-4 hover:text-[var(--orange)] transition-colors"
+                  >
                     Read the FAQ
                   </Link>
                   .
@@ -226,178 +243,180 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right: Calm bottom-border architectural form */}
+            {/* Right: Unified #0e0e0e form tile matching homepage ContactSection */}
             <div className="lg:col-span-7">
-              <form onSubmit={handleSubmit} noValidate className="space-y-9">
-                {/* Focusable Error Summary */}
-                {activeErrors.length > 0 && (
-                  <div
-                    ref={errorSummaryRef}
-                    role="alert"
-                    tabIndex={-1}
-                    aria-labelledby="contact-error-summary-title"
-                    className="p-5 border border-flame/50 bg-flame/10 outline-none"
-                  >
-                    <h2
-                      id="contact-error-summary-title"
-                      className="font-headline text-sm font-medium text-ink mb-2"
+              <div className="contact-form-tile">
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  {activeErrors.length > 0 && (
+                    <div
+                      ref={errorSummaryRef}
+                      role="alert"
+                      tabIndex={-1}
+                      aria-labelledby="contact-error-summary-title"
+                      className="p-4 rounded-xl border border-[var(--orange)]/40 bg-[var(--orange)]/[0.08] outline-none"
                     >
-                      Please fix the following before sending:
-                    </h2>
-                    <ul className="space-y-1 text-sm text-stone list-disc pl-5">
-                      {activeErrors.map(([field, msg]) => (
-                        <li key={field}>
-                          <a
-                            href={`#contact-${field}`}
-                            className="underline hover:text-ink"
-                          >
-                            {msg}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-9">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="block font-body text-xs text-ash mb-2"
-                    >
-                      {contactForm.nameLabel} *
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      onBlur={() => handleBlur('name', name)}
-                      aria-invalid={Boolean(errors.name)}
-                      aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                      placeholder={contactForm.namePlaceholder}
-                      className="w-full bg-transparent border-0 border-b border-white/20 focus:border-ember focus:ring-0 text-ink placeholder:text-ash/80 font-body text-base px-0 py-3 transition-colors"
-                    />
-                    {errors.name && (
-                      <p id="contact-name-error" className="text-xs text-ember mt-2">
-                        {errors.name}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="block font-body text-xs text-ash mb-2"
-                    >
-                      {contactForm.emailLabel} *
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      onBlur={() => handleBlur('email', email)}
-                      aria-invalid={Boolean(errors.email)}
-                      aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                      placeholder={contactForm.emailPlaceholder}
-                      className="w-full bg-transparent border-0 border-b border-white/20 focus:border-ember focus:ring-0 text-ink placeholder:text-ash/80 font-body text-base px-0 py-3 transition-colors"
-                    />
-                    {errors.email && (
-                      <p id="contact-email-error" className="text-xs text-ember mt-2">
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-phone"
-                    className="block font-body text-xs text-ash mb-2"
-                  >
-                    {contactForm.phoneLabel}
-                  </label>
-                  <input
-                    id="contact-phone"
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder={contactForm.phonePlaceholder}
-                    className="w-full bg-transparent border-0 border-b border-white/20 focus:border-ember focus:ring-0 text-ink placeholder:text-ash/80 font-body text-base px-0 py-3 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-message"
-                    className="block font-body text-xs text-ash mb-2"
-                  >
-                    {contactForm.messageLabel} *
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={5}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    onBlur={() => handleBlur('message', message)}
-                    aria-invalid={Boolean(errors.message)}
-                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                    placeholder={contactForm.messagePlaceholder}
-                    className="w-full bg-transparent border-0 border-b border-white/20 focus:border-ember focus:ring-0 text-ink placeholder:text-ash/80 font-body text-base px-0 py-3 transition-colors resize-none"
-                  />
-                  {errors.message && (
-                    <p id="contact-message-error" className="text-xs text-ember mt-2">
-                      {errors.message}
-                    </p>
+                      <h2
+                        id="contact-error-summary-title"
+                        className="font-headline text-sm font-medium text-[var(--white)] mb-2"
+                      >
+                        Please fix the following before sending:
+                      </h2>
+                      <ul className="space-y-1 text-sm text-[var(--gray-light)] list-disc pl-5">
+                        {activeErrors.map(([field, msg]) => (
+                          <li key={field}>
+                            <a href={`#contact-${field}`} className="underline hover:text-[var(--white)]">
+                              {msg}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
-                </div>
 
-                {status === 'success' && (
-                  <div
-                    role="status"
-                    className="p-5 border border-ember/40 bg-ember/10 text-ink"
-                  >
-                    <p className="font-headline font-medium text-sm text-ember mb-1">
-                      {contactForm.successTitle}
-                    </p>
-                    <p className="font-body text-sm text-stone">{contactForm.successBody}</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--gray-light)] mb-2"
+                      >
+                        {contactForm.nameLabel} <span className="text-[var(--orange)]">*</span>
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        onBlur={() => handleBlur('name', name)}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                        placeholder={contactForm.namePlaceholder}
+                        className="contact-input"
+                      />
+                      {errors.name && (
+                        <p id="contact-name-error" className="text-xs text-[var(--orange)] mt-1.5">
+                          {errors.name}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--gray-light)] mb-2"
+                      >
+                        {contactForm.emailLabel} <span className="text-[var(--orange)]">*</span>
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        onBlur={() => handleBlur('email', email)}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                        placeholder={contactForm.emailPlaceholder}
+                        className="contact-input"
+                      />
+                      {errors.email && (
+                        <p id="contact-email-error" className="text-xs text-[var(--orange)] mt-1.5">
+                          {errors.email}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                )}
 
-                {status === 'error' && (
-                  <div
-                    role="alert"
-                    className="p-5 border border-flame/50 bg-flame/10 text-ink"
-                  >
-                    <p className="font-headline font-medium text-sm text-flame mb-1">
-                      {contactForm.errorTitle}
-                    </p>
-                    <p className="font-body text-sm text-stone">{contactForm.errorBody}</p>
-                  </div>
-                )}
-
-                <div className="pt-2 flex flex-wrap items-center gap-6">
-                  <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    className="group inline-flex items-center gap-3 px-7 py-3.5 bg-ember text-void font-body text-sm font-semibold rounded-[2px] hover:bg-ink transition-colors duration-200 disabled:opacity-50 cursor-pointer"
-                  >
-                    <span>
-                      {status === 'sending' ? contactForm.sendingLabel : contactForm.submitLabel}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="transition-transform duration-200 ease-[var(--ease-editorial)] group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                  <div>
+                    <label
+                      htmlFor="contact-phone"
+                      className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--gray-light)] mb-2"
                     >
-                      →
+                      {contactForm.phoneLabel}
+                    </label>
+                    <input
+                      id="contact-phone"
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder={contactForm.phonePlaceholder}
+                      className="contact-input"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--gray-light)] mb-2"
+                    >
+                      {contactForm.messageLabel} <span className="text-[var(--orange)]">*</span>
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={5}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      onBlur={() => handleBlur('message', message)}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                      placeholder={contactForm.messagePlaceholder}
+                      className="contact-input resize-y min-h-[130px]"
+                    />
+                    {errors.message && (
+                      <p id="contact-message-error" className="text-xs text-[var(--orange)] mt-1.5">
+                        {errors.message}
+                      </p>
+                    )}
+                  </div>
+
+                  {status === 'success' && (
+                    <div
+                      role="status"
+                      className="p-4 rounded-xl border border-[var(--orange)]/40 bg-[var(--orange)]/10 text-[var(--white)]"
+                    >
+                      <p className="font-headline font-medium text-sm text-[var(--orange)] mb-1">
+                        {contactForm.successTitle}
+                      </p>
+                      <p className="font-body text-sm text-[var(--gray-light)]">
+                        {contactForm.successBody}
+                      </p>
+                    </div>
+                  )}
+
+                  {status === 'error' && (
+                    <div
+                      role="alert"
+                      className="p-4 rounded-xl border border-[var(--orange)]/40 bg-[var(--orange)]/10 text-[var(--white)]"
+                    >
+                      <p className="font-headline font-medium text-sm text-[var(--orange)] mb-1">
+                        {contactForm.errorTitle}
+                      </p>
+                      <p className="font-body text-sm text-[var(--gray-light)]">
+                        {contactForm.errorBody}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="pt-1 flex flex-wrap items-center gap-5">
+                    <button
+                      type="submit"
+                      disabled={status === 'sending'}
+                      className="group inline-flex items-center gap-2.5 px-6 py-3.5 bg-[var(--orange)] text-void font-body text-sm font-semibold rounded-[2px] hover:bg-[var(--white)] transition-colors duration-200 disabled:opacity-50 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--orange)]"
+                    >
+                      <span>
+                        {status === 'sending' ? contactForm.sendingLabel : contactForm.submitLabel}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="transition-transform duration-200 ease-[var(--ease-editorial)] group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                      >
+                        →
+                      </span>
+                    </button>
+                    <span className="text-xs font-mono text-[var(--gray)]">
+                      Replies within {SITE_CONFIG.RESPONSE_TIME}
                     </span>
-                  </button>
-                  <span className="text-xs font-body text-ash">
-                    Usually responds within 1–2 business days
-                  </span>
-                </div>
-              </form>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </div>

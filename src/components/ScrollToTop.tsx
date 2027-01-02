@@ -2,14 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { smoothScrollToElement } from '@/lib/scroll';
 
-const HASH_ALIASES: Record<string, string> = {
-  saas: 'product-saas',
-  ai: 'ai-automation',
-  api: 'architecture-cloud',
-  web: 'commerce-platforms',
-  integ: 'ai-automation',
-  cms: 'web-systems',
-};
+const HASH_ALIASES: Record<string, string> = {};
 
 /**
  * Scrolls to top on route changes, or smoothly to the hash target

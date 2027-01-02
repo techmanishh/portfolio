@@ -37,7 +37,7 @@ export default function HomePage() {
               </h2>
             </div>
             <Link
-              to="/projects"
+              to="/work"
               className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-ink border-b border-white/25 pb-1 hover:border-ember hover:text-ember transition-colors self-start sm:self-auto whitespace-nowrap"
             >
               <span>View all work</span>
